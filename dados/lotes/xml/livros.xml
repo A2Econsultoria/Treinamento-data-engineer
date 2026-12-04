@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<livros>
+  <livro id="1"><autor>Autora Exemplo</autor><titulo>Dados na prática</titulo></livro>
+  <livro id="2"><autor>Autor Exemplo</autor><titulo>Aprendendo SQL</titulo></livro>
+</livros>

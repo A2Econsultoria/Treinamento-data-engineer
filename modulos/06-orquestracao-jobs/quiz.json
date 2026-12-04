@@ -1,0 +1,136 @@
+{
+  "modulo": "06",
+  "titulo": "Orquestração com Lakeflow Jobs",
+  "questoes": [
+    {
+      "id": "06-01",
+      "enunciado": "O que representa um run?",
+      "alternativas": [
+        "Uma execução concreta do job",
+        "O tipo de compute",
+        "Uma branch Git",
+        "Um catálogo"
+      ],
+      "correta": 0,
+      "explicacao": "O job é a definição; cada execução produz um run rastreável.",
+      "referencia": "aulas/01-jobs-tarefas-compute.md"
+    },
+    {
+      "id": "06-02",
+      "enunciado": "Duas tarefas sobrescrevem a mesma tabela em paralelo. Qual decisão é adequada?",
+      "alternativas": [
+        "Aumentar concorrência sempre",
+        "Separar destinos ou impor uma dependência necessária",
+        "Criar ciclo no DAG",
+        "Usar apenas cores no diagrama"
+      ],
+      "correta": 1,
+      "explicacao": "Paralelismo exige independência das escritas e dos resultados.",
+      "referencia": "aulas/01-jobs-tarefas-compute.md"
+    },
+    {
+      "id": "06-03",
+      "enunciado": "Job e task possuem parâmetro canal com a mesma chave. Qual prevalece?",
+      "alternativas": [
+        "O menor valor",
+        "O último widget criado",
+        "O parâmetro do job",
+        "Sempre o parâmetro da task"
+      ],
+      "correta": 2,
+      "explicacao": "Parâmetros do job têm precedência sobre os da task com mesma chave.",
+      "referencia": "aulas/02-parametros-e-valores.md"
+    },
+    {
+      "id": "06-04",
+      "enunciado": "Como passar a contagem calculada por preparar para uma condição do job?",
+      "alternativas": [
+        "Copiar o DataFrame para o campo",
+        "Referenciar uma variável Python global",
+        "Esperar cinco minutos",
+        "Registrar task value e usar {{tasks.preparar.values.quantidade}}"
+      ],
+      "correta": 3,
+      "explicacao": "Task values compartilham resultados pequenos durante o run.",
+      "referencia": "aulas/02-parametros-e-valores.md"
+    },
+    {
+      "id": "06-05",
+      "enunciado": "A entrada de um For Each contém APP e SITE. Como a nested task recebe cada item?",
+      "alternativas": [
+        "Pelo parâmetro com valor {{input}}",
+        "Por uma aresta cíclica",
+        "Por um timeout",
+        "Por email"
+      ],
+      "correta": 0,
+      "explicacao": "O container itera e injeta a entrada no parâmetro configurado.",
+      "referencia": "aulas/04-condicoes-e-iteracao.md"
+    },
+    {
+      "id": "06-06",
+      "enunciado": "Qual dependência deve usar uma task posterior ao loop?",
+      "alternativas": [
+        "Cada processo do cluster",
+        "O container For Each",
+        "O nome da função Python",
+        "O primeiro item do array"
+      ],
+      "correta": 1,
+      "explicacao": "A dependência downstream deve apontar para a conclusão do container.",
+      "referencia": "aulas/04-condicoes-e-iteracao.md"
+    },
+    {
+      "id": "06-07",
+      "enunciado": "A task lê todos os arquivos por batch e o job usa file arrival. O que ocorre?",
+      "alternativas": [
+        "A leitura vira incremental automaticamente",
+        "O trigger elimina duplicatas de negócio",
+        "O trigger inicia o job; a estratégia de leitura continua sendo batch",
+        "O trigger grava a tabela ouro"
+      ],
+      "correta": 2,
+      "explicacao": "Disparo e semântica de processamento pertencem a camadas diferentes.",
+      "referencia": "aulas/03-agendamentos-e-triggers.md"
+    },
+    {
+      "id": "06-08",
+      "enunciado": "Após reparar um run alterando falhar para false, o que deve ser feito para futuros runs?",
+      "alternativas": [
+        "Excluir o catálogo",
+        "Apagar o histórico",
+        "Desativar todas as validações",
+        "Editar também o default persistente do job"
+      ],
+      "correta": 3,
+      "explicacao": "O override do repair não corrige a definição permanente.",
+      "referencia": "aulas/05-operacao-e-producao.md"
+    },
+    {
+      "id": "06-09",
+      "enunciado": "Como evitar erro de interpretação ao analisar timeline de jobs?",
+      "alternativas": [
+        "Agregar períodos por workspace/job/run e considerar o histórico dos metadados",
+        "Assumir uma linha por job para sempre",
+        "Somar quantidades de tasks como segundos",
+        "Ignorar workspace_id nos joins"
+      ],
+      "correta": 0,
+      "explicacao": "Runs longos podem ocupar várias linhas e metadados podem ter versões.",
+      "referencia": "aulas/05-operacao-e-producao.md"
+    },
+    {
+      "id": "06-10",
+      "enunciado": "Para produção, qual conjunto é coerente?",
+      "alternativas": [
+        "Código local sem commit e identidade pessoal obrigatória",
+        "Código versionado, parâmetros de ambiente, identidade adequada e observabilidade",
+        "All done para publicar qualquer resultado",
+        "Retries infinitos para erro de coluna"
+      ],
+      "correta": 1,
+      "explicacao": "Versionamento, isolamento, governança e observabilidade sustentam a operação.",
+      "referencia": "aulas/05-operacao-e-producao.md"
+    }
+  ]
+}

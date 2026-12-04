@@ -1,0 +1,136 @@
+{
+  "modulo": "02",
+  "titulo": "Unity Catalog e Delta Lake",
+  "questoes": [
+    {
+      "id": "02-01",
+      "enunciado": "Uma transação atômica garante o quê?",
+      "alternativas": [
+        "Que a operação correspondente se conclui integralmente ou falha.",
+        "Que toda sequência de notebooks é uma transação única.",
+        "Que os dados satisfazem todas as regras comerciais.",
+        "Que qualquer cliente_id é automaticamente único."
+      ],
+      "correta": 0,
+      "explicacao": "Atomicidade tem um escopo transacional. Qualidade de negócio e coordenação entre etapas exigem controles adicionais.",
+      "referencia": "aulas/01-governanca-e-delta.md"
+    },
+    {
+      "id": "02-02",
+      "enunciado": "Qual escolha é adequada para uma coluna monetária com precisão e escala definidas?",
+      "alternativas": [
+        "Qualquer STRING sem validação.",
+        "DECIMAL com precisão e escala escolhidas para o domínio.",
+        "Sempre BOOLEAN.",
+        "FLOAT resolve todas as regras financeiras automaticamente."
+      ],
+      "correta": 1,
+      "explicacao": "DECIMAL permite representar valores decimais com precisão/escala explícitas. Conversões e arredondamentos ainda devem ser testados.",
+      "referencia": "aulas/01-governanca-e-delta.md"
+    },
+    {
+      "id": "02-03",
+      "enunciado": "Como alterar uma linha de tabela Delta governada?",
+      "alternativas": [
+        "Editando manualmente um arquivo Parquet interno da tabela.",
+        "Apagando uma entrada do transaction log no volume.",
+        "Usando SQL ou APIs da tabela, respeitando o contrato.",
+        "Modificando o README da tabela."
+      ],
+      "correta": 2,
+      "explicacao": "O log e os arquivos precisam permanecer consistentes; alterações devem passar pelos mecanismos da tabela.",
+      "referencia": "aulas/01-governanca-e-delta.md"
+    },
+    {
+      "id": "02-04",
+      "enunciado": "Antes de um DELETE com condição de negócio, qual verificação é recomendada?",
+      "alternativas": [
+        "Executar sem WHERE e verificar depois.",
+        "Ignorar o número de registros afetados.",
+        "Assumir que o nome da tabela protege os dados.",
+        "Consultar as linhas com o mesmo WHERE e conferir o escopo."
+      ],
+      "correta": 3,
+      "explicacao": "Uma verificação prévia ajuda a detectar condição incorreta. Sem WHERE, a operação pode atingir toda a tabela.",
+      "referencia": "aulas/02-modificar-dados.md"
+    },
+    {
+      "id": "02-05",
+      "enunciado": "Você repete o mesmo INSERT de um pedido. O formato Delta impede automaticamente a duplicação?",
+      "alternativas": [
+        "Não; a lógica de chave/idempotência precisa ser definida.",
+        "Sim, toda coluna ID é única por convenção.",
+        "Sim, porque INSERT funciona somente uma vez.",
+        "Sim, sempre que o notebook tem duas células."
+      ],
+      "correta": 0,
+      "explicacao": "Transações não substituem uma regra de unicidade. Use a estratégia de ingestão/merge adequada ao contrato.",
+      "referencia": "aulas/02-modificar-dados.md"
+    },
+    {
+      "id": "02-06",
+      "enunciado": "Qual comando mostra versões e operações da tabela?",
+      "alternativas": [
+        "SHOW VOLUMES tabela",
+        "DESCRIBE HISTORY tabela",
+        "LIST HISTORY volume",
+        "SELECT COPYRIGHT FROM tabela"
+      ],
+      "correta": 1,
+      "explicacao": "DESCRIBE HISTORY permite localizar versões reais e metadados das operações antes de comparar estados.",
+      "referencia": "aulas/03-historico-e-recuperacao.md"
+    },
+    {
+      "id": "02-07",
+      "enunciado": "Uma consulta VERSION AS OF modifica o estado atual?",
+      "alternativas": [
+        "Sim, sempre apaga versões posteriores.",
+        "Sim, é idêntica a DELETE.",
+        "Não; ela lê o estado histórico selecionado.",
+        "Sim, equivale a DROP TABLE."
+      ],
+      "correta": 2,
+      "explicacao": "Time travel é uma leitura histórica. RESTORE, por outro lado, altera o estado atual e gera uma nova versão.",
+      "referencia": "aulas/03-historico-e-recuperacao.md"
+    },
+    {
+      "id": "02-08",
+      "enunciado": "O que acontece com o histórico ao usar RESTORE?",
+      "alternativas": [
+        "O número de versão necessariamente volta para zero.",
+        "Todas as versões futuras ficam impossíveis para sempre.",
+        "A operação não altera nenhum dado atual.",
+        "Uma nova versão registra a restauração; as intermediárias não são simplesmente apagadas."
+      ],
+      "correta": 3,
+      "explicacao": "RESTORE é uma nova mudança. Avalie também seu efeito sobre consumidores incrementais.",
+      "referencia": "aulas/03-historico-e-recuperacao.md"
+    },
+    {
+      "id": "02-09",
+      "enunciado": "Há uma versão no histórico, mas seus arquivos antigos foram removidos por retenção. O histórico visível garante time travel?",
+      "alternativas": [
+        "Não; os arquivos e metadados necessários precisam estar disponíveis.",
+        "Sim, o nome da versão recria os dados ausentes.",
+        "Sim, porque histórico equivale a backup completo.",
+        "Sim, basta aumentar o LIMIT."
+      ],
+      "correta": 0,
+      "explicacao": "Logs e arquivos têm políticas de retenção distintas. A presença de metadados não recria arquivos já removidos.",
+      "referencia": "aulas/03-historico-e-recuperacao.md"
+    },
+    {
+      "id": "02-10",
+      "enunciado": "Por que não fixar a versão esperada do DELETE como3 em todo laboratório?",
+      "alternativas": [
+        "Porque Delta não registra DELETE.",
+        "Outras operações, inclusive manutenção, podem acrescentar versões.",
+        "Porque versões são sempre letras.",
+        "Porque SELECT aumenta a versão a cada consulta."
+      ],
+      "correta": 1,
+      "explicacao": "Localize e capture versões reais. Uma sequência didática não garante numeração invariável no ambiente.",
+      "referencia": "aulas/03-historico-e-recuperacao.md"
+    }
+  ]
+}

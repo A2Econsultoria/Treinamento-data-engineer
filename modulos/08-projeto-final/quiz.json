@@ -1,0 +1,266 @@
+{
+  "modulo": "08",
+  "titulo": "Avaliação final da formação",
+  "questoes": [
+    {
+      "id": "08-01",
+      "enunciado": "O conjunto tem120 pedidos e227 eventos de status. Esses valores precisam ser iguais?",
+      "alternativas": [
+        "Não; um pedido pode ter vários eventos de status.",
+        "Sim, ambos precisam representar clientes.",
+        "Sim, qualquer diferença prova perda de dados.",
+        "Não, porque contagens nunca podem ser verificadas."
+      ],
+      "correta": 0,
+      "explicacao": "As fontes têm granularidades distintas. Reconcilie cada uma com seu próprio contrato e acompanhe relacionamentos.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-02",
+      "enunciado": "Após um join de pedidos com todos os status, a receita aumentou. O que provavelmente aconteceu?",
+      "alternativas": [
+        "A data UTC automaticamente converteu preços.",
+        "O total de cada pedido foi repetido pelos seus vários eventos.",
+        "Delta aplicou juros sem configuração.",
+        "O catálogo duplicou somente o nome da tabela."
+      ],
+      "correta": 1,
+      "explicacao": "Joins um-para-muitos podem multiplicar valores. Agregue na granularidade correta ou selecione o evento apropriado antes.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-03",
+      "enunciado": "Há10 clientes iniciais e quatro eventos:2 updates,1 delete e1 new. Quantos clientes atuais se espera?",
+      "alternativas": [
+        "14.",
+        "12.",
+        "10.",
+        "8."
+      ],
+      "correta": 2,
+      "explicacao": "Atualizações não acrescentam entidades em SCD1; a inclusão compensa a exclusão. A bronze, porém, terá14 eventos.",
+      "referencia": "aulas/01-enunciado.md"
+    },
+    {
+      "id": "08-04",
+      "enunciado": "Qual regra permite selecionar o cadastro mais recente apesar de eventos fora de ordem?",
+      "alternativas": [
+        "Usar somente a posição física no arquivo.",
+        "Escolher sempre o maior nome em ordem alfabética.",
+        "Ignorar a chave do cliente.",
+        "Sequenciar eventos por uma coluna definida no contrato, com desempate quando necessário."
+      ],
+      "correta": 3,
+      "explicacao": "Uma sequência de negócio explícita é essencial para aplicar CDC corretamente; chegada e ordem lógica podem diferir.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-05",
+      "enunciado": "Qual necessidade favorece SCD Type2?",
+      "alternativas": [
+        "Consultar as versões históricas de atributos de uma entidade.",
+        "Manter apenas o último valor sem histórico.",
+        "Substituir todo JSON por CSV.",
+        "Dispensar chaves em CDC."
+      ],
+      "correta": 0,
+      "explicacao": "SCD2 preserva versões e intervalos; SCD1 mantém o estado atual por chave. A escolha depende do consumo.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-06",
+      "enunciado": "O checkpoint acompanha arquivos processados. Ele garante unicidade de pedido_id entre arquivos?",
+      "alternativas": [
+        "Sim, para qualquer conjunto de dados.",
+        "Não; a unicidade da chave precisa de uma regra adicional.",
+        "Sim, desde que a tabela seja bronze.",
+        "Sim, se o arquivo tiver extensãoJSON."
+      ],
+      "correta": 1,
+      "explicacao": "Progresso de streaming e integridade de entidade são responsabilidades diferentes.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-07",
+      "enunciado": "Uma linha viola expectativa configurada apenas com EXPECT, sem ação de descarte/falha. O que se espera?",
+      "alternativas": [
+        "A linha sempre será excluída.",
+        "O workspace inteiro será apagado.",
+        "A linha pode permanecer e a violação ser registrada.",
+        "Toda pipeline necessariamente perderá seu checkpoint."
+      ],
+      "correta": 2,
+      "explicacao": "A ação padrão acompanha a qualidade sem descartar. DROP ROW e FAIL UPDATE expressam políticas diferentes.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-08",
+      "enunciado": "Uma conversão falhou e gerou NULL. Qual é a abordagem apropriada para o projeto?",
+      "alternativas": [
+        "Substituir tudo por zero silenciosamente.",
+        "Ignorar o registro sem registrar rejeição.",
+        "Excluir todas as fontes da bronze.",
+        "Aplicar uma política explícita de qualidade/quarentena e reconciliar as contagens."
+      ],
+      "correta": 3,
+      "explicacao": "Ausência após parsing deve ser observada. Rejeitar ou corrigir precisa de regra documentada e evidências.",
+      "referencia": "aulas/01-enunciado.md"
+    },
+    {
+      "id": "08-09",
+      "enunciado": "Qual objeto declarativo é apropriado para ingestão incremental de arquivos?",
+      "alternativas": [
+        "Uma streaming table com fonte configurada para processamento incremental.",
+        "Uma view comum que só armazena texto da consulta.",
+        "Um arquivo README sem execução.",
+        "Uma lista de tabelas sem fonte."
+      ],
+      "correta": 0,
+      "explicacao": "STs mantêm dados e progresso de processamento. Views comuns não materializam resultados por conta própria.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-10",
+      "enunciado": "Quando uma materialized view precisa manter um agregado correto sobre dados atuais, o mecanismo de refresh será sempre integral?",
+      "alternativas": [
+        "Sim, qualquer MV sempre recria todo catálogo.",
+        "Não; a plataforma pode escolher estratégia incremental ou recomputação conforme suporte e custo.",
+        "Não, porque MVs nunca armazenam dados.",
+        "Sim, porque SQL não suporta incrementos."
+      ],
+      "correta": 1,
+      "explicacao": "A estratégia depende da consulta e do ambiente. Não confunda o resultado semântico com uma promessa de implementação fixa.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-11",
+      "enunciado": "Qual risco precisa ser considerado antes de full refresh?",
+      "alternativas": [
+        "Ele sempre cria uma cópia do GitHub.",
+        "Ele garante todas as fontes históricas para sempre.",
+        "Os dados da origem necessários à reconstrução podem não estar mais disponíveis.",
+        "Ele substitui permissões do catálogo por acesso público."
+      ],
+      "correta": 2,
+      "explicacao": "Full refresh pode reconstruir estado e reler fontes; retenção da origem e impacto downstream fazem parte da decisão.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-12",
+      "enunciado": "Uma tarefa Job usa uma view temporária criada em outra tarefa e falha. Qual correção é apropriada?",
+      "alternativas": [
+        "Assumir que todas as tarefas compartilham a mesma sessão.",
+        "Aumentar o texto do README.",
+        "Renomear a view para ouro.",
+        "Persistir o resultado em tabela ou passar um valor pequeno pelo mecanismo adequado."
+      ],
+      "correta": 3,
+      "explicacao": "Sessões podem ser distintas. Use tabelas para conjuntos de dados e parâmetros/task values para valores pequenos.",
+      "referencia": "aulas/01-enunciado.md"
+    },
+    {
+      "id": "08-13",
+      "enunciado": "Quando retry automático tem maior chance de ajudar?",
+      "alternativas": [
+        "Em falhas transitórias, com política e limites definidos.",
+        "Em toda coluna escrita com nome errado.",
+        "Em qualquer erro de regra de negócio até sumir.",
+        "Como substituto de testes e correção."
+      ],
+      "correta": 0,
+      "explicacao": "Repetir código incorreto normalmente repete a falha. Retry trata transitoriedade, não substitui diagnóstico.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-14",
+      "enunciado": "Um repair com override de parâmetro funcionou. O que ainda deve ser conferido?",
+      "alternativas": [
+        "Se o quiz foi renomeado.",
+        "Se a configuração persistente também foi corrigida para as próximas execuções.",
+        "Se todas as tabelas devem ser descartadas.",
+        "Se Git deixa de ser necessário."
+      ],
+      "correta": 1,
+      "explicacao": "Um override pode valer apenas para aquela execução. A correção durável precisa estar no código/configuração versionados.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-15",
+      "enunciado": "Por que COUNT(is_large_order) pode ser inadequado para contar pedidos grandes?",
+      "alternativas": [
+        "Ele conta somentetrue por definição.",
+        "Ele sempre conta apenasNULL.",
+        "Ele conta todos os valores não nulos, inclusivefalse.",
+        "Ele não pode usar coluna booleana em nenhum caso."
+      ],
+      "correta": 2,
+      "explicacao": "Use um predicado ou soma condicional para contar somentetrue. Nome da coluna não altera a semântica deCOUNT.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-16",
+      "enunciado": "Qual teste de integração ajuda a validar a ouro comercial?",
+      "alternativas": [
+        "Conferir somente se o arquivoREADME existe.",
+        "Verificar se o nome da função contém teste.",
+        "Executar INSERT adicional até os totais baterem.",
+        "Comparar sua soma de receita com a receita da prata na mesma população."
+      ],
+      "correta": 3,
+      "explicacao": "Reconciliação entre camadas valida a interação e a população processada. Igualdade exige o mesmo escopo/filtros.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-17",
+      "enunciado": "Que teste unitário é mais útil para uma função que classifica total>=500 comoALTO?",
+      "alternativas": [
+        "Testar valores abaixo, no limite, acima, nulo e entradas inválidas previstas.",
+        "Testar apenas o nome do arquivo.",
+        "Ler toda produção e enviar um email.",
+        "Copiar a implementação para calcular o esperado."
+      ],
+      "correta": 0,
+      "explicacao": "Casos de fronteira e ausência ajudam a detectar erros. Esperados devem expressar o contrato, não repetir a mesma lógica.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-18",
+      "enunciado": "Qual fluxo de Git permite revisar uma mudança antes de integrá-la?",
+      "alternativas": [
+        "Editar produção sem histórico.",
+        "Branch de trabalho → commits → push → pull request → revisão/testes → merge.",
+        "Apagar main a cada ajuste.",
+        "Copiar arquivos por email como controle de versões."
+      ],
+      "correta": 1,
+      "explicacao": "Branches ePRs organizam revisão e evidências de teste antes da integração ao código compartilhado.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-19",
+      "enunciado": "Qual diferença caracteriza continuous delivery e continuous deployment?",
+      "alternativas": [
+        "Delivery significa usar apenasCSV e deployment apenasJSON.",
+        "Deployment dispensa todos os testes.",
+        "Delivery mantém uma decisão de promoção para produção; deployment automatiza a promoção após verificações.",
+        "São sinônimos de executar um notebook interativo."
+      ],
+      "correta": 2,
+      "explicacao": "Ambos podem automatizar preparação/testes. O passo de promoção para produção distingue os modelos descritos.",
+      "referencia": "aulas/02-avaliacao.md"
+    },
+    {
+      "id": "08-20",
+      "enunciado": "Qual entrega demonstra que a pipeline é repetível?",
+      "alternativas": [
+        "Mostrar apenas um print de sucesso sem dados.",
+        "Ocultar as contagens rejeitadas.",
+        "Alterar manualmente a ouro até parecer correta.",
+        "Executar lote00, acrescentar lote01 e repetir sem novos dados, reconciliando resultados."
+      ],
+      "correta": 3,
+      "explicacao": "Evidências de primeira carga, incremento e repetição mostram comportamento real; precisam ser conciliadas com as regras.",
+      "referencia": "aulas/01-enunciado.md"
+    }
+  ]
+}

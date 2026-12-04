@@ -1,0 +1,4 @@
+EmployeeID,FirstName,Country,Department,Salary,HireDate,Operation,ProcessDate
+1,Funcionario 1,BR,Dados,9000,2025-01-01,UPDATE,2026-01-15
+2,Funcionario 2,PT,Vendas,6000,2025-01-02,DELETE,2026-01-15
+7,Funcionario 7,BR,Dados,5500,2025-01-01,INSERT,2026-01-15

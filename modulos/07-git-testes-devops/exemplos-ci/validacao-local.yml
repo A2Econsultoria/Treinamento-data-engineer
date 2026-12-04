@@ -1,0 +1,28 @@
+name: Validacao local do modulo DevOps
+on:
+  pull_request:
+    paths:
+      - "engenharia-dados-databricks/modulos/07-git-testes-devops/**"
+      - ".github/workflows/validacao-local.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: engenharia-dados-databricks/modulos/07-git-testes-devops
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Dependencias apenas para validacao local
+        run: python -m pip install "pytest>=8,<10" "PyYAML>=6,<7"
+      - name: Testes de regras sem Spark
+        run: python -m pytest tests/unit -q
+      - name: Sintaxe Python e estrutura YAML
+        run: python ferramentas/validar_bundle_local.py

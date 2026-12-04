@@ -1,0 +1,136 @@
+{
+  "modulo": "01",
+  "titulo": "Primeiros passos no Databricks",
+  "questoes": [
+    {
+      "id": "01-01",
+      "enunciado": "Qual componente executa o código de um notebook?",
+      "alternativas": [
+        "O compute selecionado para a execução.",
+        "O nome do catálogo.",
+        "A pasta do repositório por si só.",
+        "O arquivo README."
+      ],
+      "correta": 0,
+      "explicacao": "Workspace organiza arquivos e assets; compute executa. Catálogos organizam e governam dados.",
+      "referencia": "aulas/01-workspace-notebooks-compute.md"
+    },
+    {
+      "id": "01-02",
+      "enunciado": "Em um notebook Python no Databricks, qual magic permite uma célula SQL?",
+      "alternativas": [
+        "%catalog",
+        "%sql",
+        "%python-sql-file",
+        "%volume"
+      ],
+      "correta": 1,
+      "explicacao": "A magic muda a linguagem daquela célula. O formato source preserva as magics como comentários para importação no Databricks.",
+      "referencia": "aulas/01-workspace-notebooks-compute.md"
+    },
+    {
+      "id": "01-03",
+      "enunciado": "Você abriu um notebook exportado como .py com magics e quer executá-lo. Qual é o procedimento previsto nesta trilha?",
+      "alternativas": [
+        "Executar todas as magics com Python local puro.",
+        "Renomear todos os dados para .py.",
+        "Importá-lo/abri-lo como notebook no Databricks e executar as células.",
+        "Apagar o cabeçalho e considerar o resultado equivalente."
+      ],
+      "correta": 2,
+      "explicacao": "Notebooks source dependem do interpretador de magics e de objetos como spark/dbutils; não são scripts Python locais equivalentes.",
+      "referencia": "aulas/01-workspace-notebooks-compute.md"
+    },
+    {
+      "id": "01-04",
+      "enunciado": "Qual é a hierarquia de um identificador de tabela no Unity Catalog?",
+      "alternativas": [
+        "Volume → arquivo → catálogo.",
+        "Cluster → usuário → CSV.",
+        "Notebook → linha → coluna.",
+        "Catálogo → schema → tabela."
+      ],
+      "correta": 3,
+      "explicacao": "O namespace de três níveis organiza objetos governados. Caminhos de arquivos seguem outra convenção.",
+      "referencia": "aulas/02-encontrando-os-dados.md"
+    },
+    {
+      "id": "01-05",
+      "enunciado": "Onde a trilha coloca os arquivos brutos que serão lidos?",
+      "alternativas": [
+        "Em um volume UC, acessível por /Volumes/catalogo/schema/volume/... .",
+        "Dentro do texto do quiz.",
+        "Exclusivamente na memória do navegador.",
+        "No nome da tabela ouro."
+      ],
+      "correta": 0,
+      "explicacao": "Volumes governam arquivos; tabelas oferecem uma relação consultável. O setup prepara o volume entrada.",
+      "referencia": "aulas/02-encontrando-os-dados.md"
+    },
+    {
+      "id": "01-06",
+      "enunciado": "Qual diferença entre Unity Catalog e Delta Lake deve ser preservada?",
+      "alternativas": [
+        "UC é um formato CSV; Delta é apenas uma tela.",
+        "UC governa objetos e acesso; Delta é um formato de tabela com transações.",
+        "São nomes idênticos para qualquer arquivo JSON.",
+        "UC substitui todas as regras de negócio."
+      ],
+      "correta": 1,
+      "explicacao": "Governança e formato são conceitos complementares. Uma tabela UC não deve ser tratada automaticamente como sinônimo de Delta.",
+      "referencia": "aulas/02-encontrando-os-dados.md"
+    },
+    {
+      "id": "01-07",
+      "enunciado": "O que CTAS faz?",
+      "alternativas": [
+        "Apenas lista arquivos sem ler dados.",
+        "Executa um quiz interativo.",
+        "Cria uma tabela a partir do resultado de uma consulta.",
+        "Cria sempre uma view temporária sem dados persistidos."
+      ],
+      "correta": 2,
+      "explicacao": "CREATE TABLE AS SELECT cria a tabela e grava o resultado. read_files pode fornecer a origem.",
+      "referencia": "aulas/03-primeira-tabela.md"
+    },
+    {
+      "id": "01-08",
+      "enunciado": "Você repete CREATE TABLE IF NOT EXISTS ... AS SELECT após mudar o arquivo. Qual comportamento merece atenção?",
+      "alternativas": [
+        "Ela sempre acrescentará apenas as linhas novas.",
+        "Ela sempre aplicará CDC por chave.",
+        "Ela apaga automaticamente todo o catálogo.",
+        "Se a tabela já existe, ela pode permanecer com os dados anteriores."
+      ],
+      "correta": 3,
+      "explicacao": "IF NOT EXISTS evita recriar o objeto existente. Não é, por si só, uma estratégia de atualização incremental.",
+      "referencia": "aulas/03-primeira-tabela.md"
+    },
+    {
+      "id": "01-09",
+      "enunciado": "Quando o upload manual pela interface é mais adequado?",
+      "alternativas": [
+        "Em uma exploração pontual de um arquivo, após conferir opções e schema.",
+        "Como substituto obrigatório de todo pipeline versionado.",
+        "Para garantir automaticamente ingestão de todos os arquivos futuros.",
+        "Para dispensar permissões no catálogo."
+      ],
+      "correta": 0,
+      "explicacao": "Upload atende conveniência pontual. Rotinas repetíveis precisam de um procedimento ou código reproduzível.",
+      "referencia": "aulas/03-primeira-tabela.md"
+    },
+    {
+      "id": "01-10",
+      "enunciado": "Uma consulta falha com tabela não encontrada. Qual checagem é útil?",
+      "alternativas": [
+        "Repetir o quiz sem alterar nada.",
+        "Conferir catálogo/schema efetivos e se a etapa de criação foi executada.",
+        "Trocar a senha do computador como primeira ação.",
+        "Remover todos os filtros da consulta."
+      ],
+      "correta": 1,
+      "explicacao": "Nomes não qualificados dependem do contexto; a tabela também pode ainda não ter sido criada.",
+      "referencia": "aulas/01-workspace-notebooks-compute.md"
+    }
+  ]
+}

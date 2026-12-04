@@ -1,0 +1,136 @@
+{
+  "modulo": "00",
+  "titulo": "Fundamentos de engenharia de dados",
+  "questoes": [
+    {
+      "id": "00-01",
+      "enunciado": "Uma linha da tabela de itens representa um item de pedido. O total do pedido se repete em cada item. Como calcular receita?",
+      "alternativas": [
+        "Consolidar na granularidade de pedido antes de somar o total.",
+        "Somar total diretamente em todas as linhas de itens.",
+        "Contar as colunas da tabela.",
+        "Somar somente os IDs dos clientes."
+      ],
+      "correta": 0,
+      "explicacao": "Somar um total repetido por item multiplica a receita. Defina a granularidade e mantenha uma ocorrência do valor por pedido.",
+      "referencia": "aulas/01-dados-e-pipelines.md"
+    },
+    {
+      "id": "00-02",
+      "enunciado": "Um processo ignora arquivos já lidos. Dois arquivos distintos contêm o mesmo pedido. O que essa garantia permite concluir?",
+      "alternativas": [
+        "Todo pedido será automaticamente único.",
+        "Há controle por arquivo, mas ainda pode existir duplicação de pedidos.",
+        "Os arquivos não podem ter nomes diferentes.",
+        "A tabela sempre terá uma linha por cliente."
+      ],
+      "correta": 1,
+      "explicacao": "Idempotência por arquivo e unicidade de uma entidade são contratos diferentes. A chave de negócio também precisa ser validada.",
+      "referencia": "aulas/01-dados-e-pipelines.md"
+    },
+    {
+      "id": "00-03",
+      "enunciado": "Qual expressão encontra totais ausentes em SQL?",
+      "alternativas": [
+        "total = NULL",
+        "total == None",
+        "total IS NULL",
+        "total = 0"
+      ],
+      "correta": 2,
+      "explicacao": "NULL é ausência e deve ser testado com IS NULL. Zero é um valor conhecido, com outro significado.",
+      "referencia": "aulas/02-sql-essencial.md"
+    },
+    {
+      "id": "00-04",
+      "enunciado": "Há quatro linhas e uma delas tem total NULL. Qual par de resultados corresponde a COUNT(*) e COUNT(total)?",
+      "alternativas": [
+        "3 e4.",
+        "4 e4.",
+        "3 e3.",
+        "4 e3."
+      ],
+      "correta": 3,
+      "explicacao": "COUNT(*) conta linhas; COUNT(total) ignora os valores nulos da coluna.",
+      "referencia": "aulas/02-sql-essencial.md"
+    },
+    {
+      "id": "00-05",
+      "enunciado": "Um LEFT JOIN de pedidos com clientes retorna mais linhas que pedidos. Qual hipótese deve ser investigada primeiro?",
+      "alternativas": [
+        "Há mais de uma linha de cadastro para alguma chave cliente_id.",
+        "LEFT JOIN sempre remove registros.",
+        "SQL converte todo total em zero.",
+        "O catálogo mudou o nome do arquivo."
+      ],
+      "correta": 0,
+      "explicacao": "Uma chave repetida no lado cadastro pode multiplicar cada pedido correspondente. Verifique cardinalidade antes da agregação.",
+      "referencia": "aulas/02-sql-essencial.md"
+    },
+    {
+      "id": "00-06",
+      "enunciado": "Qual prática torna uma função Python de cálculo mais fácil de testar?",
+      "alternativas": [
+        "Buscar credenciais dentro da função.",
+        "Receber entradas explícitas e devolver o resultado sem gravar tabelas.",
+        "Ler produção e enviar email a cada chamada.",
+        "Substituir return por print em todos os casos."
+      ],
+      "correta": 1,
+      "explicacao": "Uma função com entradas e saídas claras permite testar casos pequenos sem efeitos externos. print não substitui o valor retornado.",
+      "referencia": "aulas/03-python-essencial.md"
+    },
+    {
+      "id": "00-07",
+      "enunciado": "Uma função apenas executa print(10), sem return. O que ela devolve?",
+      "alternativas": [
+        "10 em qualquer situação.",
+        "Uma tabela Spark.",
+        "None.",
+        "A string return."
+      ],
+      "correta": 2,
+      "explicacao": "Sem return explícito, a função devolve None. Exibir uma mensagem e devolver um resultado são operações distintas.",
+      "referencia": "aulas/03-python-essencial.md"
+    },
+    {
+      "id": "00-08",
+      "enunciado": "Qual chamada normalmente exige que o Spark execute o plano?",
+      "alternativas": [
+        "df.select(\"total\")",
+        "df.filter(\"total > 0\")",
+        "df.withColumnRenamed(\"a\", \"b\")",
+        "df.count()"
+      ],
+      "correta": 3,
+      "explicacao": "count é uma ação. As outras chamadas constroem transformações que serão executadas quando uma ação exigir o resultado.",
+      "referencia": "aulas/04-pyspark-essencial.md"
+    },
+    {
+      "id": "00-09",
+      "enunciado": "Por que evitar toPandas() diretamente em uma tabela muito grande?",
+      "alternativas": [
+        "Ele pode transferir os dados para a memória do driver.",
+        "Ele cria automaticamente um cluster maior.",
+        "Ele valida todas as regras de negócio.",
+        "Ele converte todo dado em JSON sem memória."
+      ],
+      "correta": 0,
+      "explicacao": "toPandas exige acomodar o resultado localmente. Agregue ou limite de maneira consciente antes de usar uma visualização local.",
+      "referencia": "aulas/04-pyspark-essencial.md"
+    },
+    {
+      "id": "00-10",
+      "enunciado": "Uma função Python devolve F.upper(F.col(nome)). Isso basta para classificá-la como UDF Python?",
+      "alternativas": [
+        "Sim, toda função escrita em Python é uma UDF Spark.",
+        "Não; ela pode ser apenas um helper que devolve uma expressão Spark nativa.",
+        "Sim, desde que seu nome comece com map.",
+        "Não, porque DataFrames só aceitam SQL."
+      ],
+      "correta": 1,
+      "explicacao": "Funções Python podem montar expressões Column nativas. Uma UDF tem um mecanismo específico de registro/execução.",
+      "referencia": "aulas/04-pyspark-essencial.md"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+resources:
+  schemas:
+    bronze:
+      name: ${var.schema_bronze}
+      catalog_name: ${var.catalogo}
+    prata:
+      name: ${var.schema_prata}
+      catalog_name: ${var.catalogo}
+    ouro:
+      name: ${var.schema_ouro}
+      catalog_name: ${var.catalogo}
+
+  pipelines:
+    varejo:
+      name: curso-varejo-${bundle.target}
+      catalog: ${var.catalogo}
+      schema: ${resources.schemas.ouro.name}
+      serverless: true
+      edition: ADVANCED
+      continuous: false
+      root_path: ${workspace.file_path}/src
+      libraries:
+        - file:
+            path: ../src/pipeline.py
+      configuration:
+        catalogo: ${var.catalogo}
+        schema_bronze: ${resources.schemas.bronze.name}
+        schema_prata: ${resources.schemas.prata.name}
+        schema_ouro: ${resources.schemas.ouro.name}
+        entrada: ${var.entrada}
+        ambiente: ${var.ambiente}
+        linhas_esperadas: ${var.linhas_esperadas}
+
+  jobs:
+    verificar:
+      name: curso-varejo-verificar-${bundle.target}
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: atualizar_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.varejo.id}
+        - task_key: verificar_resultado
+          depends_on:
+            - task_key: atualizar_pipeline
+          notebook_task:
+            notebook_path: ../src/verificar_resultado.py
+            base_parameters:
+              catalogo: ${var.catalogo}
+              schema_prata: ${resources.schemas.prata.name}
+              schema_ouro: ${resources.schemas.ouro.name}
+          environment_key: padrao
+      environments:
+        - environment_key: padrao
+          spec:
+            environment_version: "5"

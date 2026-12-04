@@ -1,0 +1,44 @@
+bundle:
+  name: curso-varejo-devops
+
+include:
+  - resources/*.yml
+
+variables:
+  catalogo:
+    description: Catálogo existente autorizado para os exercícios.
+    default: SEU_CATALOGO
+  entrada:
+    description: Diretório completo de JSON de pedidos do setup comum.
+    default: /Volumes/${var.catalogo}/de_curso_bronze/entrada/pedidos
+  ambiente:
+    default: dev
+  schema_bronze:
+    default: de_curso_devops_dev_bronze
+  schema_prata:
+    default: de_curso_devops_dev_prata
+  schema_ouro:
+    default: de_curso_devops_dev_ouro
+  linhas_esperadas:
+    default: "100"
+
+targets:
+  dev:
+    default: true
+    mode: development
+    variables:
+      ambiente: dev
+  stage:
+    mode: production
+    variables:
+      ambiente: stage
+      schema_bronze: de_curso_devops_stage_bronze
+      schema_prata: de_curso_devops_stage_prata
+      schema_ouro: de_curso_devops_stage_ouro
+  prod:
+    mode: production
+    variables:
+      ambiente: prod
+      schema_bronze: de_curso_devops_prod_bronze
+      schema_prata: de_curso_devops_prod_prata
+      schema_ouro: de_curso_devops_prod_ouro

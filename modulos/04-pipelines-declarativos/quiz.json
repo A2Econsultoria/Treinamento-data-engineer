@@ -1,0 +1,136 @@
+{
+  "modulo": "04",
+  "titulo": "Pipelines declarativos",
+  "questoes": [
+    {
+      "id": "04-01",
+      "enunciado": "A bronze tem 100 pedidos. Você publica um arquivo com 20 novos e atualiza uma streaming table. Sem duplicação de negócio, qual total espera?",
+      "alternativas": [
+        "120 pedidos acumulados",
+        "20 pedidos acumulados",
+        "100 pedidos acumulados",
+        "220 pedidos acumulados"
+      ],
+      "correta": 0,
+      "explicacao": "A atualização acrescenta os 20 registros ainda não processados aos 100 existentes.",
+      "referencia": "aulas/01-medallion-incremental.md"
+    },
+    {
+      "id": "04-02",
+      "enunciado": "Uma loja quer guardar o resultado de uma agregação diária e atualizá-lo quando os pedidos mudarem. Qual objeto deste laboratório atende essa intenção?",
+      "alternativas": [
+        "Temporary view",
+        "Materialized view",
+        "Arquivo de checkpoint",
+        "View sem materialização"
+      ],
+      "correta": 1,
+      "explicacao": "A materialized view armazena o resultado da consulta e o mantém por refresh.",
+      "referencia": "aulas/02-objetos-sql-python.md"
+    },
+    {
+      "id": "04-03",
+      "enunciado": "Qual afirmação sobre Auto Loader evita uma conclusão incorreta sobre duplicação?",
+      "alternativas": [
+        "Ele elimina qualquer pedido_id repetido",
+        "Ele usa o valor total como chave automática",
+        "Ele acompanha arquivos processados, mas dois arquivos podem repetir a mesma chave de negócio",
+        "Ele substitui a necessidade de definir uma política de chave"
+      ],
+      "correta": 2,
+      "explicacao": "Progresso de arquivo e unicidade de negócio são problemas diferentes.",
+      "referencia": "aulas/01-medallion-incremental.md"
+    },
+    {
+      "id": "04-04",
+      "enunciado": "Você renomeou o arquivo de ouro para começar com 01 e o de bronze para começar com 99. O que define a dependência da execução?",
+      "alternativas": [
+        "A ordem alfabética dos arquivos",
+        "A hora de criação de cada arquivo",
+        "A posição do arquivo no editor",
+        "As referências entre os objetos da pipeline"
+      ],
+      "correta": 3,
+      "explicacao": "O mecanismo analisa as referências e monta o grafo de dependências.",
+      "referencia": "aulas/02-objetos-sql-python.md"
+    },
+    {
+      "id": "04-05",
+      "enunciado": "A pipeline executou sem erro. O dry run anterior garante que a regra de faturamento está correta?",
+      "alternativas": [
+        "Não; ele valida a definição, mas resultados e regras precisam de conferência",
+        "Sim, porque dry run executa todos os dados reais",
+        "Sim, porque não há erro de sintaxe",
+        "Somente se o arquivo estiver em Python"
+      ],
+      "correta": 0,
+      "explicacao": "É possível escrever uma consulta válida que calcule a métrica errada.",
+      "referencia": "aulas/03-editor-laboratorio.md"
+    },
+    {
+      "id": "04-06",
+      "enunciado": "Uma dimensão muda depois de enriquecer pedidos em uma streaming table com stream-static join. O que acontece com os pedidos antigos já processados?",
+      "alternativas": [
+        "Todos são automaticamente atualizados",
+        "Não são recalculados apenas pela mudança da dimensão; é preciso outra estratégia ou reprocessamento",
+        "São removidos pelo checkpoint",
+        "Ocorre sempre uma falha em todos os fluxos"
+      ],
+      "correta": 1,
+      "explicacao": "O enriquecimento incremental trata novos registros; uma mudança na referência não reescreve por si só as saídas anteriores.",
+      "referencia": "aulas/04-joins-operacao.md"
+    },
+    {
+      "id": "04-07",
+      "enunciado": "Qual leitura é usada na MV que combina todos os pedidos e eventos de status deste módulo?",
+      "alternativas": [
+        "STREAM nos dois lados, com estado ilimitado",
+        "Somente o arquivo mais recente de cada lado",
+        "Leituras sem STREAM, para representar o join dos conjuntos atuais",
+        "Leitura direta dos checkpoints como tabelas"
+      ],
+      "correta": 2,
+      "explicacao": "A MV expressa a consulta sobre os estados atuais e pode otimizar seu refresh.",
+      "referencia": "aulas/04-joins-operacao.md"
+    },
+    {
+      "id": "04-08",
+      "enunciado": "Uma pessoa quer usar full refresh para corrigir qualquer problema. Qual informação precisa considerar primeiro?",
+      "alternativas": [
+        "O nome do notebook do consumidor",
+        "Se o canal tem acentos",
+        "Se o código está em uma única pasta",
+        "A disponibilidade do histórico na origem e o efeito sobre dados e estado da pipeline"
+      ],
+      "correta": 3,
+      "explicacao": "Reconstruir pode limpar estado e reler a fonte; sem os dados antigos, não há garantia de recuperar o mesmo conteúdo.",
+      "referencia": "aulas/03-editor-laboratorio.md"
+    },
+    {
+      "id": "04-09",
+      "enunciado": "Qual função decorada é adequada como definição de dataset Python?",
+      "alternativas": [
+        "Uma função que retorna um DataFrame sem chamar write, collect ou start",
+        "Uma função que usa display e retorna None",
+        "Uma função que inicia o stream com start e guarda o handle",
+        "Uma função que apaga a tabela antes de cada execução"
+      ],
+      "correta": 0,
+      "explicacao": "O mecanismo controla planejamento e execução; a função fornece a consulta como DataFrame.",
+      "referencia": "aulas/02-objetos-sql-python.md"
+    },
+    {
+      "id": "04-10",
+      "enunciado": "Ao agendar uma pipeline que precisa terminar após cada atualização, qual conjunto de decisões faz sentido?",
+      "alternativas": [
+        "Continuous e horário sem conferir fuso",
+        "Triggered, fuso explícito e identidade Run as com permissões adequadas",
+        "Continuous e uma conta sem acesso à fonte",
+        "Full refresh obrigatório em toda execução"
+      ],
+      "correta": 1,
+      "explicacao": "Triggered executa e termina; fuso e identidade de execução precisam corresponder à operação desejada.",
+      "referencia": "aulas/04-joins-operacao.md"
+    }
+  ]
+}

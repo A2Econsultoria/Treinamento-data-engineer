@@ -1,0 +1,10 @@
+{"cliente_id": 1, "nome": "Pessoa Exemplo 01", "email": "pessoa01@example.invalid", "cidade": "Curitiba", "uf": "PR", "operacao": "NEW", "timestamp": "2026-01-01T00:00:00Z"}
+{"cliente_id": 2, "nome": "Pessoa Exemplo 02", "email": "pessoa02@example.invalid", "cidade": "Manaus", "uf": "AM", "operacao": "NEW", "timestamp": "2026-01-01T00:00:00Z"}
+{"cliente_id": 3, "nome": "Pessoa Exemplo 03", "email": "pessoa03@example.invalid", "cidade": "Recife", "uf": "PE", "operacao": "NEW", "timestamp": "2026-01-01T00:00:00Z"}
+{"cliente_id": 4, "nome": "Pessoa Exemplo 04", "email": "pessoa04@example.invalid", "cidade": "Curitiba", "uf": "PR", "operacao": "NEW", "timestamp": "2026-01-01T00:00:00Z"}
+{"cliente_id": 5, "nome": "Pessoa Exemplo 05", "email": "pessoa05@example.invalid", "cidade": "Manaus", "uf": "AM", "operacao": "NEW", "timestamp": "2026-01-01T00:00:00Z"}
+{"cliente_id": 6, "nome": "Pessoa Exemplo 06", "email": "pessoa06@example.invalid", "cidade": "Recife", "uf": "PE", "operacao": "NEW", "timestamp": "2026-01-01T00:00:00Z"}
+{"cliente_id": 7, "nome": "Pessoa Exemplo 07", "email": "pessoa07@example.invalid", "cidade": "Curitiba", "uf": "PR", "operacao": "NEW", "timestamp": "2026-01-01T00:00:00Z"}
+{"cliente_id": 8, "nome": "Pessoa Exemplo 08", "email": "pessoa08@example.invalid", "cidade": "Manaus", "uf": "AM", "operacao": "NEW", "timestamp": "2026-01-01T00:00:00Z"}
+{"cliente_id": 9, "nome": "Pessoa Exemplo 09", "email": "pessoa09@example.invalid", "cidade": "Recife", "uf": "PE", "operacao": "NEW", "timestamp": "2026-01-01T00:00:00Z"}
+{"cliente_id": 10, "nome": "Pessoa Exemplo 10", "email": "pessoa10@example.invalid", "cidade": "Curitiba", "uf": "PR", "operacao": "NEW", "timestamp": "2026-01-01T00:00:00Z"}

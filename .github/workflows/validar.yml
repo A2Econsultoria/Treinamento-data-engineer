@@ -1,0 +1,22 @@
+name: Verificar material do treinamento
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar conteúdo e links locais
+        run: python scripts/verificar.py
+      - name: Testar as ferramentas locais
+        run: python -m unittest discover -s tests -v
+      - name: Testar regras do exemplo DevOps
+        run: PYTHONPATH=modulos/07-git-testes-devops/src python -m unittest discover -s modulos/07-git-testes-devops/tests/unit -v

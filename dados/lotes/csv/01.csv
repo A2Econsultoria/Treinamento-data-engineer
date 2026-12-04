@@ -1,0 +1,4 @@
+pedido_id,cliente_id,data_pedido,total,canal
+101,1,2026-01-11T05:00:00Z,"$100,00",APP
+ERRO,2,2026-01-11T06:00:00Z,254,SITE
+103,3,2026-01-11T07:00:00Z,261,APP

@@ -1,0 +1,136 @@
+{
+  "modulo": "05",
+  "titulo": "Qualidade e CDC",
+  "questoes": [
+    {
+      "id": "05-01",
+      "enunciado": "Uma expectation sem ON VIOLATION encontra um canal desconhecido. O que faz com a linha?",
+      "alternativas": [
+        "Mantém a linha e registra a violação",
+        "Apaga a linha sem métricas",
+        "Falha obrigatoriamente todas as pipelines",
+        "Cria uma tabela de quarentena automaticamente"
+      ],
+      "correta": 0,
+      "explicacao": "O comportamento de aviso mantém a linha; quarentena precisa ser definida separadamente.",
+      "referencia": "aulas/01-expectations.md"
+    },
+    {
+      "id": "05-02",
+      "enunciado": "Sua regra usa DROP ROW e a equipe precisa investigar os registros rejeitados. Qual é a próxima medida?",
+      "alternativas": [
+        "Presumir que o checkpoint contém os registros rejeitados",
+        "Preservar o bruto e criar uma saída de quarentena com predicado e motivo correspondentes",
+        "Consultar apenas a tabela de aceitos",
+        "Mudar todos os descartes para falha sem investigar"
+      ],
+      "correta": 1,
+      "explicacao": "DROP ROW afeta o destino; preservar o bruto permite construir uma trilha de investigação.",
+      "referencia": "aulas/02-quarentena-monitoramento.md"
+    },
+    {
+      "id": "05-03",
+      "enunciado": "Um DELETE de cliente contém chave, operação e sequência; nome e email são nulos. Qual regra respeita o contrato deste curso?",
+      "alternativas": [
+        "Exigir email preenchido em qualquer operação",
+        "Descartar todo evento com qualquer nulo",
+        "Permitir atributos nulos para DELETE, mantendo chave e sequência obrigatórias",
+        "Transformar o DELETE em NEW"
+      ],
+      "correta": 2,
+      "explicacao": "Exclusões não precisam repetir todos os atributos, mas ainda devem identificar e ordenar a mudança.",
+      "referencia": "aulas/03-cdc-scd.md"
+    },
+    {
+      "id": "05-04",
+      "enunciado": "Depois de 10 inclusões, chegam 2 alterações, 1 exclusão e 1 inclusão de cliente novo. Quantos clientes atuais SCD1 ficam?",
+      "alternativas": [
+        "14",
+        "13",
+        "11",
+        "10"
+      ],
+      "correta": 3,
+      "explicacao": "As alterações substituem valores; a inclusão e a exclusão compensam-se: 10 + 1 - 1 = 10.",
+      "referencia": "aulas/03-cdc-scd.md"
+    },
+    {
+      "id": "05-05",
+      "enunciado": "Qual coluna identifica uma versão ativa em uma tabela SCD2 deste curso?",
+      "alternativas": [
+        "__END_AT nulo",
+        "__START_AT nulo",
+        "operacao sempre igual a UPDATE",
+        "arquivo_origem vazio"
+      ],
+      "correta": 0,
+      "explicacao": "Uma versão encerrada tem fim de validade; a ativa mantém __END_AT nulo.",
+      "referencia": "aulas/03-cdc-scd.md"
+    },
+    {
+      "id": "05-06",
+      "enunciado": "Um evento antigo chega em arquivo novo após uma alteração recente da mesma chave. Que sequência deve orientar AUTO CDC?",
+      "alternativas": [
+        "A ordem alfabética do arquivo",
+        "A sequência lógica do evento definida pelo contrato da origem",
+        "A posição da linha no arquivo",
+        "A hora em que o aluno abriu o notebook"
+      ],
+      "correta": 1,
+      "explicacao": "Chegada e validade de negócio são conceitos distintos; SEQUENCE BY representa a ordenação lógica.",
+      "referencia": "aulas/03-cdc-scd.md"
+    },
+    {
+      "id": "05-07",
+      "enunciado": "Qual preparação é necessária antes de declarar o fluxo AUTO CDC?",
+      "alternativas": [
+        "Apagar todos os checkpoints do workspace",
+        "Criar uma view comum como destino",
+        "Declarar a streaming table de destino",
+        "Publicar uma agenda diária obrigatória"
+      ],
+      "correta": 2,
+      "explicacao": "O fluxo AUTO CDC aplica eventos a uma tabela streaming declarada como destino.",
+      "referencia": "aulas/04-auto-cdc-laboratorio.md"
+    },
+    {
+      "id": "05-08",
+      "enunciado": "Você soma violações de três regras e obtém 7, mas só existem 5 registros de entrada. Qual interpretação pode explicar isso?",
+      "alternativas": [
+        "O event log está sempre errado",
+        "SCD1 necessariamente duplicou dados",
+        "O número de regras deveria ser igual ao de registros",
+        "Uma linha pode violar mais de uma regra; violações não são necessariamente linhas distintas"
+      ],
+      "correta": 3,
+      "explicacao": "A unidade da métrica deve ser preservada: contagem por regra difere de quantidade de registros rejeitados.",
+      "referencia": "aulas/02-quarentena-monitoramento.md"
+    },
+    {
+      "id": "05-09",
+      "enunciado": "Quando IGNORE NULL UPDATES pode produzir um resultado incorreto?",
+      "alternativas": [
+        "Quando um nulo representa apagar intencionalmente o valor existente",
+        "Quando a chave não muda de nome",
+        "Quando a origem é um JSON",
+        "Quando o fluxo usa uma tabela de destino"
+      ],
+      "correta": 0,
+      "explicacao": "Ignorar o nulo preservaria o valor anterior, contrariando a intenção de removê-lo.",
+      "referencia": "aulas/03-cdc-scd.md"
+    },
+    {
+      "id": "05-10",
+      "enunciado": "Qual é a diferença central entre CDC e o Change Data Feed (CDF) do Delta?",
+      "alternativas": [
+        "São sempre nomes do mesmo formato de arquivo",
+        "CDC é o conceito/padrão de mudanças; CDF é um recurso Delta que pode fornecer uma dessas origens",
+        "CDF só existe para criar gráficos",
+        "CDC exige que todo evento seja um INSERT"
+      ],
+      "correta": 1,
+      "explicacao": "Uma fonte de eventos JSON também pode representar CDC, sem ser o CDF de uma tabela Delta.",
+      "referencia": "aulas/04-auto-cdc-laboratorio.md"
+    }
+  ]
+}

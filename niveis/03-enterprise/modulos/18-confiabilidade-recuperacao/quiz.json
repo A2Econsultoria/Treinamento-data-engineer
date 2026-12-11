@@ -1,0 +1,137 @@
+{
+  "modulo": "18",
+  "nivel": 3,
+  "titulo": "Confiabilidade, backfill e recuperação",
+  "questoes": [
+    {
+      "id": "18-01",
+      "enunciado": "Qual diferença é importante entre retry e backfill?",
+      "alternativas": [
+        "Retry repete uma operação; backfill reconstrói uma população passada delimitada.",
+        "São sempre o mesmo comando.",
+        "Backfill significa apagar checkpoints sem análise.",
+        "Retry sempre restaura todas as tabelas."
+      ],
+      "correta": 0,
+      "explicacao": "Mecanismos de retomada devem corresponder ao escopo do defeito.",
+      "referencia": "aulas/01-backfill-e-idempotencia.md"
+    },
+    {
+      "id": "18-02",
+      "enunciado": "Por que capturar a versão da fonte antes de um backfill?",
+      "alternativas": [
+        "Para impedir qualquer consulta futura.",
+        "Para tornar a população de entrada reproduzível entre tentativas.",
+        "Para substituir todos os testes.",
+        "Para apagar o histórico."
+      ],
+      "correta": 1,
+      "explicacao": "Uma fonte mutável pode produzir correções diferentes se a fotografia não for definida.",
+      "referencia": "aulas/01-backfill-e-idempotencia.md"
+    },
+    {
+      "id": "18-03",
+      "enunciado": "Qual intervalo evita sobreposição de fronteira em janelas adjacentes?",
+      "alternativas": [
+        "Ambas sempre inclusivas sem deduplicação.",
+        "Apenas um nome de arquivo sem datas.",
+        "Início incluso e fim exclusivo, com semântica documentada.",
+        "Qualquer intervalo com início após o fim."
+      ],
+      "correta": 2,
+      "explicacao": "A convenção [inicio, fim) permite compor janelas contíguas sem duplicar a fronteira.",
+      "referencia": "aulas/01-backfill-e-idempotencia.md"
+    },
+    {
+      "id": "18-04",
+      "enunciado": "O erro afeta só um dia da ouro. Qual risco de restaurar a tabela inteira para uma versão antiga?",
+      "alternativas": [
+        "Sempre corrigir todos os problemas sem impacto.",
+        "Garantir perda zero em todos os sistemas.",
+        "Impedir qualquer reconciliação.",
+        "Desfazer alterações corretas de outros dias ou consumidores."
+      ],
+      "correta": 3,
+      "explicacao": "O mecanismo de correção deve respeitar a população afetada e escritas válidas posteriores.",
+      "referencia": "aulas/01-backfill-e-idempotencia.md"
+    },
+    {
+      "id": "18-05",
+      "enunciado": "Como demonstrar idempotência do backfill do laboratório?",
+      "alternativas": [
+        "Aplicá-lo duas vezes e comparar resultado e dados fora da janela.",
+        "Somente abrir o notebook duas vezes.",
+        "Renomear a tabela após cada falha.",
+        "Fazer append do mesmo agregado duas vezes."
+      ],
+      "correta": 0,
+      "explicacao": "Repetição precisa preservar os invariantes do destino e do restante da população.",
+      "referencia": "aulas/01-backfill-e-idempotencia.md"
+    },
+    {
+      "id": "18-06",
+      "enunciado": "Reusar checkpoint de produção para um replay incompatível é seguro por padrão?",
+      "alternativas": [
+        "Sim; qualquer consulta aceita qualquer checkpoint.",
+        "Não; é necessário planejar origem, estado, destino e publicação coerentes.",
+        "Sim; se o tópico tiver o mesmo nome.",
+        "Não; porque checkpoints nunca são usados em streaming."
+      ],
+      "correta": 1,
+      "explicacao": "Checkpoint pertence à execução e suas semânticas; reutilização indevida pode corromper a recuperação.",
+      "referencia": "aulas/01-backfill-e-idempotencia.md"
+    },
+    {
+      "id": "18-07",
+      "enunciado": "Qual diferença entre HA e DR regional?",
+      "alternativas": [
+        "São sinônimos de time travel.",
+        "HA sempre replica tudo para qualquer cloud.",
+        "HA trata disponibilidade dentro do escopo regional; DR planeja recuperação além dele.",
+        "DR dispensa as fontes externas."
+      ],
+      "correta": 2,
+      "explicacao": "Falhas de zona e de região exigem estratégias e dependências diferentes.",
+      "referencia": "aulas/02-dr-rpo-rto-e-retencao.md"
+    },
+    {
+      "id": "18-08",
+      "enunciado": "O que RPO e RTO expressam?",
+      "alternativas": [
+        "Preço de lista e moeda.",
+        "Número de branches e commits.",
+        "Tipos de JSON e XML.",
+        "Perda tolerável em tempo e tempo objetivo de recuperação do serviço."
+      ],
+      "correta": 3,
+      "explicacao": "Os objetivos devem ser acordados e comparados com perda/tempo observados num ensaio.",
+      "referencia": "aulas/02-dr-rpo-rto-e-retencao.md"
+    },
+    {
+      "id": "18-09",
+      "enunciado": "O workspace alternativo abriu. Isso basta para afirmar RTO cumprido?",
+      "alternativas": [
+        "Não; a recuperação funcional e os consumidores precisam ser validados.",
+        "Sim; o login é todo o produto.",
+        "Sim; qualquer tabela pode ficar incompleta.",
+        "Não; RTO é apenas um número de contrato sem teste."
+      ],
+      "correta": 0,
+      "explicacao": "Meça a retomada do serviço dentro do escopo definido, não apenas a existência de infraestrutura.",
+      "referencia": "aulas/02-dr-rpo-rto-e-retencao.md"
+    },
+    {
+      "id": "18-10",
+      "enunciado": "Qual controle é essencial durante failover/failback?",
+      "alternativas": [
+        "Manter duas escritas irrestritas sem precedência.",
+        "Evitar produtores concorrentes indevidos e conciliar divergências.",
+        "Apagar identidades para acelerar login.",
+        "Ignorar a última origem confiável."
+      ],
+      "correta": 1,
+      "explicacao": "Dupla escrita e divergência podem comprometer o estado mesmo quando os ambientes estão disponíveis.",
+      "referencia": "aulas/02-dr-rpo-rto-e-retencao.md"
+    }
+  ]
+}

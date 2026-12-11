@@ -1,0 +1,137 @@
+{
+  "modulo": "13",
+  "nivel": 2,
+  "titulo": "Deploy profissional com bundles",
+  "questoes": [
+    {
+      "id": "13-01",
+      "enunciado": "Qual evidência identifica o artefato realmente promovido?",
+      "alternativas": [
+        "Commit, configuração resolvida, target e IDs/resultados do deploy/run.",
+        "Somente o nome do desenvolvedor.",
+        "Um print local sem destino.",
+        "O título do repositório."
+      ],
+      "correta": 0,
+      "explicacao": "Uma release reproduzível relaciona revisão, ambiente e execução efetiva.",
+      "referencia": "aulas/01-release-e-bundle.md"
+    },
+    {
+      "id": "13-02",
+      "enunciado": "Um parse local de YAML comprova que o Job executa no workspace?",
+      "alternativas": [
+        "Sim;YAML contém toda a infraestrutura.",
+        "Não;validação autenticada eexecução têm escopos adicionais.",
+        "Sim;mesmo sem tabela de entrada.",
+        "Não;porque YAML não pode ser usado em Git."
+      ],
+      "correta": 1,
+      "explicacao": "Distinguir parse, validate, deploy e run evita declarar testes que não ocorreram.",
+      "referencia": "aulas/01-release-e-bundle.md"
+    },
+    {
+      "id": "13-03",
+      "enunciado": "Quem implanta e quem executa um Job precisam ser a mesma identidade?",
+      "alternativas": [
+        "Sim;sempre a conta pessoal do autor.",
+        "Sim;Run as é apenas uma etiqueta.",
+        "Não;responsabilidades e privilégios podem ser separados.",
+        "Não;porque Jobs não precisam acessar dados."
+      ],
+      "correta": 2,
+      "explicacao": "Identidade de CI e Run as têm necessidades distintas que precisam ser verificadas.",
+      "referencia": "aulas/01-release-e-bundle.md"
+    },
+    {
+      "id": "13-04",
+      "enunciado": "Otarget chama-se stage. Isso obriga o modo development?",
+      "alternativas": [
+        "Sim;stage é uma palavra reservada para dev.",
+        "Sim;production só aceita o nome prod.",
+        "Não;targets não têm configuração.",
+        "Não;nome deambiente e modo de implantação são escolhas separadas."
+      ],
+      "correta": 3,
+      "explicacao": "Stage pode usar controles de produção para ensaiar a promoção.",
+      "referencia": "aulas/01-release-e-bundle.md"
+    },
+    {
+      "id": "13-05",
+      "enunciado": "id-token:write em um workflow concede acesso Databricks automaticamente?",
+      "alternativas": [
+        "Não;é necessária uma relação deconfiança e políticas compatíveis.",
+        "Sim;qualquer token OIDC é aceito.",
+        "Sim;dispensa configurar claims.",
+        "Não;porque OAuth só funciona emnotebooks."
+      ],
+      "correta": 0,
+      "explicacao": "Emissão de identidade e autorização no destino precisam ser configuradas e limitadas.",
+      "referencia": "aulas/02-ci-cd-e-rollback.md"
+    },
+    {
+      "id": "13-06",
+      "enunciado": "Reimplantar o commit anterior desfaz necessariamente os dados já escritos pela release defeituosa?",
+      "alternativas": [
+        "Sim;todas as tabelas voltam juntas.",
+        "Não;rollback de código e correção de dados precisam de planos próprios.",
+        "Sim;Git armazena automaticamente os dados de produção.",
+        "Não;porque código não pode voltar deversão."
+      ],
+      "correta": 1,
+      "explicacao": "Dados, schemas, estado streaming e recursos podem exigir tratamentos diferentes.",
+      "referencia": "aulas/02-ci-cd-e-rollback.md"
+    },
+    {
+      "id": "13-07",
+      "enunciado": "Qual condição deve blo quear a promoção?",
+      "alternativas": [
+        "Umcomentário ter mais de uma linha.",
+        "Uma tabela de teste ter nome curto.",
+        "Destino inesperado ou conciliação obrigatória reprovada.",
+        "Oquiz estar emportuguês."
+      ],
+      "correta": 2,
+      "explicacao": "Testes e configuração efetiva são critérios de promoção, não detalhes cosméticos.",
+      "referencia": "aulas/02-ci-cd-e-rollback.md"
+    },
+    {
+      "id": "13-08",
+      "enunciado": "Qual diferenciação descreve continuous delivery?",
+      "alternativas": [
+        "Ausência de testes.",
+        "Deploy manual sem histórico em qualquer etapa.",
+        "Sinônimo de Kafka contínuo.",
+        "Preparação automatizada com decisão de promoção para produção."
+      ],
+      "correta": 3,
+      "explicacao": "Delivery pode manter uma decisão de produção;deployment automatiza a promoção depois das verificações.",
+      "referencia": "aulas/02-ci-cd-e-rollback.md"
+    },
+    {
+      "id": "13-09",
+      "enunciado": "Uma regra nova rejeita SITE por engano. Qual teste deve capturar o defeito?",
+      "alternativas": [
+        "Um caso válido SITE no contrato antes da promoção.",
+        "Somente verificar que onotebook existe.",
+        "Contar osarquivos do Git.",
+        "Apagar a população SITE dafixture."
+      ],
+      "correta": 0,
+      "explicacao": "O teste deve expressar a regra de domínio, independentemente da implementação nova.",
+      "referencia": "aulas/02-ci-cd-e-rollback.md"
+    },
+    {
+      "id": "13-10",
+      "enunciado": "Omanifesto local contém hash econtrato aprovado, mas deploy pendente. O que ele comprova?",
+      "alternativas": [
+        "Deploy bem-sucedido em todos os ambientes.",
+        "Aidentidade do arquivo e oensaio local, não a implantação externa.",
+        "Todas as permissões do UC.",
+        "Failover regional testado."
+      ],
+      "correta": 1,
+      "explicacao": "A evidência deve declarar seu escopo sem converter uma simulação emexecução real.",
+      "referencia": "aulas/01-release-e-bundle.md"
+    }
+  ]
+}

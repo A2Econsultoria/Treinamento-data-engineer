@@ -1,0 +1,137 @@
+{
+  "modulo": "10",
+  "nivel": 2,
+  "titulo": "Streaming avançado",
+  "questoes": [
+    {
+      "id": "10-01",
+      "enunciado": "O stream ficou uma hora sem receber eventos. Uma watermark de 10 min avançou necessariamente uma hora?",
+      "alternativas": [
+        "Não;ela depende do progresso do tempo de evento e da execução.",
+        "Sim;é um relógio de parede.",
+        "Sim;qualquer checkpoint avança sozinho.",
+        "Não;watermark é um campo monetário."
+      ],
+      "correta": 0,
+      "explicacao": "Watermark é derivada de eventos observados e tolerância. Não equivale ao relógio de parede.",
+      "referencia": "aulas/01-tempo-estado-watermark.md"
+    },
+    {
+      "id": "10-02",
+      "enunciado": "Qual operação exige manutenção de estado entre microbatches?",
+      "alternativas": [
+        "Uma projeção simples de coluna.",
+        "Deduplicação temporal de eventos.",
+        "Renomear um arquivo README.",
+        "Selecionar um literal sem agregação."
+      ],
+      "correta": 1,
+      "explicacao": "Deduplicação com estado precisa lembrar chaves entre lotes; projeções simples não têm essa necessidade.",
+      "referencia": "aulas/01-tempo-estado-watermark.md"
+    },
+    {
+      "id": "10-03",
+      "enunciado": "Um replay reapresenta um ID depois que o estado de deduplicação expirou. O que deve proteger unicidade durável?",
+      "alternativas": [
+        "Apenas o nome do checkpoint.",
+        "Somente a extensão JSON.",
+        "Uma regra idempotente no destino ou outro controle durável adequado.",
+        "A ordem visual das células."
+      ],
+      "correta": 2,
+      "explicacao": "Deduplicação temporal tem janela; uma exigência durável precisa de proteção correspondente.",
+      "referencia": "aulas/01-tempo-estado-watermark.md"
+    },
+    {
+      "id": "10-04",
+      "enunciado": "Um evento chega além da tolerância. Qual expectativa é correta?",
+      "alternativas": [
+        "Ele sempre será aceito.",
+        "Ele será guardado para sempre no estado.",
+        "Ele altera automaticamente a tolerância.",
+        "Sua aceitação não é garantida;investigue as métricas e a política."
+      ],
+      "correta": 3,
+      "explicacao": "O contrato não deve prometer aceitação de dados excessivamente atrasados.",
+      "referencia": "aulas/01-tempo-estado-watermark.md"
+    },
+    {
+      "id": "10-05",
+      "enunciado": "Para outer join entre streams, por que o tempo importa?",
+      "alternativas": [
+        "É necessário delimitar quando um registro pode ser considerado sem correspondência.",
+        "Porque todas as chaves são datas.",
+        "Porque LEFT JOIN proíbe condições.",
+        "Porque ocatálogo exige nome UTC."
+      ],
+      "correta": 0,
+      "explicacao": "Estado e limites temporais orientam retenção e emissão de resultados não correspondidos.",
+      "referencia": "aulas/01-tempo-estado-watermark.md"
+    },
+    {
+      "id": "10-06",
+      "enunciado": "Uma mudança no cadastro estático refaz automaticamente todos os pedidos históricos de um stream-static join?",
+      "alternativas": [
+        "Sim;todo join mantém todas as versões.",
+        "Não;é preciso escolher estratégia compatível com a visão histórica/atual desejada.",
+        "Sim;um LEFT JOIN é sempre SCD2.",
+        "Não;joins não podem usar cadastros."
+      ],
+      "correta": 1,
+      "explicacao": "Enriquecimento incremental não implica reprocessamento de todo o passado.",
+      "referencia": "aulas/01-tempo-estado-watermark.md"
+    },
+    {
+      "id": "10-07",
+      "enunciado": "Após reiniciar a consulta com o mesmo checkpoint, trocar startingOffsets paraearliest garante replay completo?",
+      "alternativas": [
+        "Sim;essa opção sempre apaga o progresso.",
+        "Sim;desde que o tópico tenha duas partições.",
+        "Não;o progresso do checkpoint rege a retomada.",
+        "Não;porque Kafka não tem offsets."
+      ],
+      "correta": 2,
+      "explicacao": "startingOffsets orienta a inicialização; retomar e fazer um replay independente são operações distintas.",
+      "referencia": "aulas/02-kafka-replay-e-sinks.md"
+    },
+    {
+      "id": "10-08",
+      "enunciado": "foreachBatch oferece exactly-once automático para qualquer sistema externo?",
+      "alternativas": [
+        "Sim;por definição dePython.",
+        "Sim;mesmo com INSERT não idempotente.",
+        "Sim;dispensa chave e transação.",
+        "Não;a função pode ser repetida e o sink precisa de uma estratégia adequada."
+      ],
+      "correta": 3,
+      "explicacao": "Reexecução de microbatch é possível. A garantia depende da escrita e do contrato do destino.",
+      "referencia": "aulas/02-kafka-replay-e-sinks.md"
+    },
+    {
+      "id": "10-09",
+      "enunciado": "O evento é imutável e identificado por ID. Qual estratégia do lab impede duplicação no destino?",
+      "alternativas": [
+        "MERGE que insere apenasIDs ausentes, após tratar repetição no microbatch.",
+        "Append de toda reapresentação.",
+        "Remover aleatoriamente metade das linhas.",
+        "Mudar o nome da coluna ID."
+      ],
+      "correta": 0,
+      "explicacao": "A estratégia vale para eventos imutáveis. Correções por ID exigiriam sequência e atualização.",
+      "referencia": "aulas/02-kafka-replay-e-sinks.md"
+    },
+    {
+      "id": "10-10",
+      "enunciado": "Um offset foi removido pela retenção do broker. failOnDataLoss=false o recupera?",
+      "alternativas": [
+        "Sim;recria olog do broker.",
+        "Não;pode permitir continuidade sem recuperar o dado perdido.",
+        "Sim;offset é uma chave de backup.",
+        "Não;porque offsets nunca expiram."
+      ],
+      "correta": 1,
+      "explicacao": "Retenção é uma fronteira de recuperação. Ignorar uma falha não recria registros.",
+      "referencia": "aulas/02-kafka-replay-e-sinks.md"
+    }
+  ]
+}

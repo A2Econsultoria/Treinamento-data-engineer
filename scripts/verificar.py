@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from quiz import ROOT, carregar, markdown
+from catalogo import modulos
 
 
 def verificar(root: Path = ROOT) -> tuple[list[str], dict]:
@@ -47,7 +48,9 @@ def verificar(root: Path = ROOT) -> tuple[list[str], dict]:
             erros.append(f"Imagem não prevista nesta edição: {rel}")
 
     ids = set()
-    for pasta in sorted((root / "modulos").glob("[0-9][0-9]-*")):
+    registros = modulos(root)
+    for registro in registros:
+        pasta = root / registro["pasta"]
         metricas["modulos"] += 1
         for nome in ["README.md", "quiz.json", "quiz.md"]:
             if not (pasta / nome).is_file():
@@ -56,6 +59,8 @@ def verificar(root: Path = ROOT) -> tuple[list[str], dict]:
             data = carregar(pasta / "quiz.json")
             if data["modulo"] != pasta.name[:2]:
                 erros.append(f"Número de módulo divergente em {pasta.name}")
+            if data["modulo"] != registro["id"]:
+                erros.append(f"ID divergente no catálogo: {pasta.name}")
             for q in data["questoes"]:
                 metricas["questoes"] += 1
                 if q["id"] in ids:
@@ -67,8 +72,9 @@ def verificar(root: Path = ROOT) -> tuple[list[str], dict]:
                 erros.append(f"Quiz Markdown desatualizado: {pasta.name}. Execute --gerar-markdown.")
         except (OSError, ValueError, KeyError, TypeError) as exc:
             erros.append(f"Quiz inválido em {pasta.name}: {exc}")
-    if metricas["modulos"] != 9:
-        erros.append(f"Esperados9 módulos; encontrados{metricas['modulos']}.")
+    descobertos = {str(p.parent.relative_to(root)) for p in root.rglob("quiz.json") if ".git" not in p.parts}
+    if descobertos != {m["pasta"] for m in registros}:
+        erros.append("Há módulo ausente ou não registrado em curso.json.")
     try:
         base = root / "dados" / "lotes"
         manifesto = json.loads((base / "manifesto.json").read_text())

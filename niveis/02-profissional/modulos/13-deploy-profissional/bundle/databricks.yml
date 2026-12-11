@@ -1,0 +1,35 @@
+bundle:
+  name: formacao-profissional
+variables:
+  catalogo:
+    description: Catálogo existente do ambiente
+  schema:
+    description: Schema existente do ambiente
+resources:
+  jobs:
+    validar_dados:
+      name: formacao-validar-dados
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: contrato
+          notebook_task:
+            notebook_path: ./notebooks/verificar.py
+            base_parameters:
+              catalogo: ${var.catalogo}
+              schema: ${var.schema}
+targets:
+  dev:
+    default: true
+    mode: development
+  stage:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/formacao-profissional/stage
+  prod:
+    mode: production
+    git:
+      branch: main
+    workspace:
+      root_path: /Workspace/Shared/formacao-profissional/prod
+# Defina host/perfil OAuth e Run as/permissões adequados ao implantar em um workspace.
+# Não há schedule: executar este exemplo requer um bundle run explícito.

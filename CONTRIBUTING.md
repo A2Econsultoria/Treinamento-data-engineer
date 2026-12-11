@@ -4,7 +4,7 @@ Proponha correções com um exemplo reproduzível. Indique módulo, aula, comand
 
 Mantenha o português brasileiro, explique termos novos e preserve a progressão para iniciantes. Aulas têm objetivo, explicação, exemplo, exercício e armadilha. Laboratórios têm starter e solução separada; um starter incompleto deve sinalizar o que falta em vez de aparentar sucesso.
 
-Quizzes ficam em `quiz.json`, com quatro alternativas, índice correto de0 a3, explicação e referência relativa a uma aula. Evite perguntas de memorização de telas e contagens de versões fixas. Inclua cenários de diagnóstico, limites, nulos e contratos de dados.
+Quizzes ficam em `quiz.json`, com quatro alternativas, índice correto de0 a3, explicação e referência relativa a uma aula. Registre novos módulos e níveis em `curso.json`; preserve IDs e caminhos existentes. Evite perguntas de memorização de telas e contagens de versões fixas. Inclua cenários de diagnóstico, limites, nulos e contratos de dados.
 
 Antes de propor a mudança:
 

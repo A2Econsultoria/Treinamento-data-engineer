@@ -5,6 +5,7 @@ import argparse
 import json
 import random
 from pathlib import Path
+from catalogo import caminhos_quiz
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,12 +49,13 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("modulo", nargs="?", help="Número do módulo, por exemplo 00 ou 03")
     parser.add_argument("--listar", action="store_true")
+    parser.add_argument("--nivel", type=int, choices=[1, 2, 3], help="Filtrar módulos por nível")
     parser.add_argument("--embaralhar", action="store_true")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--gerar-markdown", action="store_true")
     parser.add_argument("--salvar", type=Path, help="Arquivo local opcional com o resultado")
     args = parser.parse_args(argv)
-    caminhos = sorted((ROOT / "modulos").glob("*/quiz.json"))
+    caminhos = caminhos_quiz(ROOT, args.nivel)
     if args.gerar_markdown:
         for caminho in caminhos:
             caminho.with_name("quiz.md").write_text(markdown(carregar(caminho)), encoding="utf-8")

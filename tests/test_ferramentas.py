@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from gerar_dados import gerar
 from quiz import carregar, corrigir, markdown
+from catalogo import caminhos_quiz, modulos
 
 
 class TestDadosDoCurso(unittest.TestCase):
@@ -74,8 +75,8 @@ class TestQuiz(unittest.TestCase):
         self.assertEqual(corrigir([dict(id="a", correta=0, referencia="a.md")], {})["acertos"], 0)
 
     def test_todos_os_bancos_podem_ser_carregados_e_corrigidos(self):
-        bancos = list((ROOT / "modulos").glob("*/quiz.json"))
-        self.assertEqual(len(bancos), 9)
+        bancos = caminhos_quiz()
+        self.assertEqual([len(modulos(nivel=n)) for n in (1, 2, 3)], [9, 6, 6])
         for p in bancos:
             data = carregar(p)
             respostas = {q["id"]: q["correta"] for q in data["questoes"]}

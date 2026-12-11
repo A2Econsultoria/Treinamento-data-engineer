@@ -1,0 +1,148 @@
+{
+  "versao": 2,
+  "niveis": [
+    {
+      "numero": 1,
+      "titulo": "Fundamentos e construção de pipelines",
+      "indice": "niveis/01-fundamentos/README.md"
+    },
+    {
+      "numero": 2,
+      "titulo": "Engenharia profissional",
+      "indice": "niveis/02-profissional/README.md"
+    },
+    {
+      "numero": 3,
+      "titulo": "Arquitetura e operação enterprise",
+      "indice": "niveis/03-enterprise/README.md"
+    }
+  ],
+  "modulos": [
+    {
+      "id": "00",
+      "nivel": 1,
+      "titulo": "Fundamentos de engenharia de dados",
+      "pasta": "modulos/00-fundamentos"
+    },
+    {
+      "id": "01",
+      "nivel": 1,
+      "titulo": "Primeiros passos no Databricks",
+      "pasta": "modulos/01-primeiros-passos"
+    },
+    {
+      "id": "02",
+      "nivel": 1,
+      "titulo": "Unity Catalog e Delta Lake",
+      "pasta": "modulos/02-unity-catalog-delta"
+    },
+    {
+      "id": "03",
+      "nivel": 1,
+      "titulo": "Ingestão de dados com Lakeflow Connect",
+      "pasta": "modulos/03-ingestao"
+    },
+    {
+      "id": "04",
+      "nivel": 1,
+      "titulo": "Pipelines declarativos",
+      "pasta": "modulos/04-pipelines-declarativos"
+    },
+    {
+      "id": "05",
+      "nivel": 1,
+      "titulo": "Qualidade e CDC",
+      "pasta": "modulos/05-qualidade-cdc"
+    },
+    {
+      "id": "06",
+      "nivel": 1,
+      "titulo": "Orquestração com Lakeflow Jobs",
+      "pasta": "modulos/06-orquestracao-jobs"
+    },
+    {
+      "id": "07",
+      "nivel": 1,
+      "titulo": "Git, testes e DevOps",
+      "pasta": "modulos/07-git-testes-devops"
+    },
+    {
+      "id": "08",
+      "nivel": 1,
+      "titulo": "Avaliação final da formação",
+      "pasta": "modulos/08-projeto-final"
+    },
+    {
+      "id": "09",
+      "nivel": 2,
+      "titulo": "Performance e custos",
+      "pasta": "niveis/02-profissional/modulos/09-performance-custos"
+    },
+    {
+      "id": "10",
+      "nivel": 2,
+      "titulo": "Streaming avançado",
+      "pasta": "niveis/02-profissional/modulos/10-streaming-avancado"
+    },
+    {
+      "id": "11",
+      "nivel": 2,
+      "titulo": "Integrações e reconciliação",
+      "pasta": "niveis/02-profissional/modulos/11-integracoes-reais"
+    },
+    {
+      "id": "12",
+      "nivel": 2,
+      "titulo": "Modelagem, contratos e CDF",
+      "pasta": "niveis/02-profissional/modulos/12-modelagem-contratos-cdf"
+    },
+    {
+      "id": "13",
+      "nivel": 2,
+      "titulo": "Deploy profissional com bundles",
+      "pasta": "niveis/02-profissional/modulos/13-deploy-profissional"
+    },
+    {
+      "id": "14",
+      "nivel": 2,
+      "titulo": "Projeto profissional",
+      "pasta": "niveis/02-profissional/modulos/14-projeto-profissional"
+    },
+    {
+      "id": "15",
+      "nivel": 3,
+      "titulo": "Governança enterprise",
+      "pasta": "niveis/03-enterprise/modulos/15-governanca"
+    },
+    {
+      "id": "16",
+      "nivel": 3,
+      "titulo": "Segurança, identidades e rede",
+      "pasta": "niveis/03-enterprise/modulos/16-seguranca-identidades"
+    },
+    {
+      "id": "17",
+      "nivel": 3,
+      "titulo": "Observabilidade, SLO e FinOps",
+      "pasta": "niveis/03-enterprise/modulos/17-observabilidade-finops"
+    },
+    {
+      "id": "18",
+      "nivel": 3,
+      "titulo": "Confiabilidade, backfill e recuperação",
+      "pasta": "niveis/03-enterprise/modulos/18-confiabilidade-recuperacao"
+    },
+    {
+      "id": "19",
+      "nivel": 3,
+      "titulo": "Arquitetura e infraestrutura como código",
+      "pasta": "niveis/03-enterprise/modulos/19-arquitetura-iac"
+    },
+    {
+      "id": "20",
+      "nivel": 3,
+      "titulo": "Projeto enterprise",
+      "pasta": "niveis/03-enterprise/modulos/20-projeto-enterprise"
+    }
+  ]
+}

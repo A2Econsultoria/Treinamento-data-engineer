@@ -1,0 +1,137 @@
+{
+  "modulo": "15",
+  "nivel": 3,
+  "titulo": "Governança enterprise",
+  "questoes": [
+    {
+      "id": "15-01",
+      "enunciado": "Organizar schemas por camada garante, sozinho, o controle de acesso?",
+      "alternativas": [
+        "Não; é necessário definir privilégios, identidades e responsabilidades.",
+        "Sim; o nome bronze impede consultas.",
+        "Sim; toda ouro é pública.",
+        "Sim; catálogo substitui grupos."
+      ],
+      "correta": 0,
+      "explicacao": "Organização e autorização são decisões complementares; nomes não concedem nem negam permissões.",
+      "referencia": "aulas/01-dominios-acesso-e-tags.md"
+    },
+    {
+      "id": "15-02",
+      "enunciado": "Qual teste é necessário além de uma leitura permitida?",
+      "alternativas": [
+        "Apenas repetir a mesma leitura como o mesmo usuário.",
+        "Uma operação que deve ser negada, com a identidade efetiva registrada.",
+        "Somente conferir o nome da função.",
+        "Executar o quiz com outra ordem."
+      ],
+      "correta": 1,
+      "explicacao": "Testes negativos demonstram que a fronteira realmente blo queia ações fora do contrato.",
+      "referencia": "aulas/01-dominios-acesso-e-tags.md"
+    },
+    {
+      "id": "15-03",
+      "enunciado": "Uma tag descritiva PII aplicada a um campo mascara automaticamente seus valores?",
+      "alternativas": [
+        "Sim; toda tag é uma máscara.",
+        "Sim; qualquer runtime interpreta tags como filtros.",
+        "Não; a política de proteção precisa estar configurada e ser aplicável.",
+        "Não; porque tags não podem descrever dados."
+      ],
+      "correta": 2,
+      "explicacao": "Classificação auxilia governança; a proteção depende de um mecanismo de política e seus requisitos.",
+      "referencia": "aulas/01-dominios-acesso-e-tags.md"
+    },
+    {
+      "id": "15-04",
+      "enunciado": "Qual risco existe ao conceder acesso muito amplo no catálogo?",
+      "alternativas": [
+        "Toda consulta fica automaticamente lenta.",
+        "Todos os arquivos são convertidos em CSV.",
+        "Nenhum objeto novo pode ser criado.",
+        "A herança pode ampliar o alcance para objetos além do necessário."
+      ],
+      "correta": 3,
+      "explicacao": "Revise concessões herdadas e ownership, não apenas grants diretos na tabela.",
+      "referencia": "aulas/01-dominios-acesso-e-tags.md"
+    },
+    {
+      "id": "15-05",
+      "enunciado": "Hash de email significa anonimização garantida?",
+      "alternativas": [
+        "Não; correlação e contexto ainda podem permitir identificação.",
+        "Sim; todo hash elimina qualquer risco.",
+        "Sim; se o campo estiver na prata.",
+        "Não; porque hash só existe em notebooks."
+      ],
+      "correta": 0,
+      "explicacao": "A transformação técnica isolada não prova anonimização do conjunto ou seu uso permitido.",
+      "referencia": "aulas/01-dominios-acesso-e-tags.md"
+    },
+    {
+      "id": "15-06",
+      "enunciado": "Quem deve ser associado a um produto de dados?",
+      "alternativas": [
+        "Somente o nome genérico da plataforma.",
+        "Dono operacional, consumidores e responsáveis pelas decisões/incidentes.",
+        "Apenas a pessoa que fez o primeiro commit.",
+        "Nenhum responsável depois de automatizar."
+      ],
+      "correta": 1,
+      "explicacao": "Responsabilidade clara permite agir quando qualidade, acesso ou disponibilidade falham.",
+      "referencia": "aulas/01-dominios-acesso-e-tags.md"
+    },
+    {
+      "id": "15-07",
+      "enunciado": "Qual diferença entre row filter e column mask?",
+      "alternativas": [
+        "Ambos apagam fisicamente todos os dados.",
+        "Row filter altera apenas o nome da tabela.",
+        "O primeiro restringe linhas; a segunda transforma valores apresentados da coluna.",
+        "Column mask sempre cria um usuário."
+      ],
+      "correta": 2,
+      "explicacao": "São controles de consulta com efeitos e requisitos distintos.",
+      "referencia": "aulas/02-filtros-mascaras-e-auditoria.md"
+    },
+    {
+      "id": "15-08",
+      "enunciado": "Executar duas consultas com o mesmo usuário comprova políticas de duas identidades?",
+      "alternativas": [
+        "Sim; desde que mude o nome do notebook.",
+        "Sim; duas células representam dois usuários.",
+        "Não; porque o UC não tem usuários.",
+        "Não; é necessário usar identidades efetivamente distintas e verificar o contexto."
+      ],
+      "correta": 3,
+      "explicacao": "Simular um nome em uma variável não equivale a consultar como outra identidade.",
+      "referencia": "aulas/02-filtros-mascaras-e-auditoria.md"
+    },
+    {
+      "id": "15-09",
+      "enunciado": "Por que acesso direto ao bucket precisa ser considerado?",
+      "alternativas": [
+        "Ele pode criar um caminho fora da fronteira UC pretendida.",
+        "Porque todo bucket é uma tabela temporária.",
+        "Porque elimina a necessidade de rede.",
+        "Porque nunca pode coexistir com Databricks."
+      ],
+      "correta": 0,
+      "explicacao": "Governança deve considerar caminhos alternativos, permissões e controles de armazenamento.",
+      "referencia": "aulas/02-filtros-mascaras-e-auditoria.md"
+    },
+    {
+      "id": "15-10",
+      "enunciado": "Uma política causou erro numa consulta. Qual ação é adequada?",
+      "alternativas": [
+        "Remover todas as máscaras imediatamente.",
+        "Investigar requisitos e impacto antes de remover a proteção.",
+        "Tornar a tabela pública sem análise.",
+        "Apagar o log de auditoria."
+      ],
+      "correta": 1,
+      "explicacao": "Uma correção operacional não deve introduzir exposição não analisada.",
+      "referencia": "aulas/02-filtros-mascaras-e-auditoria.md"
+    }
+  ]
+}

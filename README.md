@@ -1,8 +1,18 @@
 # Engenharia de Dados com Databricks — do zero à produção
 
-Uma formação em português brasileiro para aprender a transformar arquivos em dados confiáveis, construir pipelines e operar sua execução. A trilha combina explicações, exemplos, laboratórios, desafios e quizzes comentados.
+Uma formação em português brasileiro, organizada em três níveis, para aprender a transformar arquivos em dados confiáveis, construir pipelines e operar sua execução. A trilha combina explicações, exemplos, laboratórios, desafios e quizzes comentados.
 
-Você começa com SQL/Python e termina com um projeto de varejo que usa ingestão incremental, arquitetura bronze→prata→ouro, qualidade, CDC, Jobs e práticas de DevOps. Os dados são inteiramente fictícios e vêm no repositório; não é necessário instalar datasets da Academy ou do Marketplace.
+Você começa com SQL/Python e avança até projetos profissionais e enterprise, com performance, streaming, integrações, governança, segurança, observabilidade e recuperação. Os dados de base são inteiramente fictícios e vêm no repositório; as extensões com serviços externos têm seus requisitos descritos.
+
+## Escolha o nível
+
+| Nível | Foco | Acesso |
+|---|---|---|
+| **1 — Fundamentos e pipelines** | Trilha original, do início ao projeto integrado | [9 módulos e 102 questões](niveis/01-fundamentos/README.md) |
+| **2 — Engenharia profissional** | Performance, streaming avançado, integrações, contratos, CDF e deploy | [6 módulos e 60 questões](niveis/02-profissional/README.md) |
+| **3 — Arquitetura e operação enterprise** | Governança, identidades, rede, SLO, FinOps, recuperação e IaC | [6 módulos e 60 questões](niveis/03-enterprise/README.md) |
+
+São **21 módulos, 60 aulas e 222 questões comentadas**. Leia a [cobertura dos três níveis](docs/cobertura-tres-niveis.md) e a [matriz de ambientes e evidências](docs/ambientes-avancados.md). A conclusão prática depende das execuções requeridas no workspace/infraestrutura; a CI local não as substitui.
 
 ## Comece por aqui
 
@@ -10,6 +20,8 @@ Você começa com SQL/Python e termina com um projeto de varejo que usa ingestã
 2. Siga o módulo00 se ainda não conhece SQL/Python. Se já conhece, use seu quiz como diagnóstico.
 3. Execute os laboratórios antes de abrir as soluções. Registre contagens, decisões e erros encontrados.
 4. Faça o quiz de cada módulo e conclua o projeto final.
+
+### Módulos do nível 1 — caminhos preservados
 
 | Módulo | Conteúdo | Material |
 |---|---|---|
@@ -33,6 +45,8 @@ Os quizzes também funcionam no terminal, com Python3.10 ou superior e sem insta
 python3 scripts/quiz.py --listar
 python3 scripts/quiz.py 00
 python3 scripts/quiz.py 03 --embaralhar
+python3 scripts/quiz.py --listar --nivel 2
+python3 scripts/quiz.py 17 --nivel 3
 ```
 
 O terminal informa acertos, explica as respostas e sugere revisão. Opcionalmente, `--salvar resultados-quiz-03.json` grava o resultado apenas no computador do aluno. Os gabaritos permanecem abertos para estudo; a atividade é uma autoavaliação, sem certificação oficial.
@@ -54,6 +68,8 @@ Há uma trilha prática com arquivos locais e recursos do workspace. Conectores 
 ## Organização
 
 - `modulos/`: aulas, laboratórios, soluções, fontes de pipelines e bancos de questões.
+- `niveis/`: índices dos três níveis, módulos avançados e regras compartilhadas dos ensaios.
+- `curso.json`: catálogo de módulos/níveis usado pelo quiz e pelo verificador.
 - `notebooks/`: configuração, chegada de lotes e limpeza do laboratório.
 - `dados/lotes/`: arquivos fictícios versionados e manifesto de contagens/checksums.
 - `scripts/`: geração de dados, execução dos quizzes e verificação do material.

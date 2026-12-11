@@ -1,0 +1,4 @@
+fluxo,ativo,ator,fronteira,ameaca,controle,teste,responsavel,evidencia
+CI para deploy,configuracao,principal_ci,runner-workspace,identidade excessiva,menor privilegio,tentar acao fora do escopo,preencher,pendente
+Job para banco,credencial,principal_execucao,compute-banco,vazamento de senha,secret e TLS,rotacionar e retomar,preencher,pendente
+Consumidor para ouro,dados,grupo_analistas,consulta-tabela,acesso bronze indevido,grants e politicas,tentar leitura negada,preencher,pendente

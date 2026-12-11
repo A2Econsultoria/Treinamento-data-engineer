@@ -8,3 +8,10 @@ __pycache__/
 .env.*
 resultados-quiz*.json
 *.dbc
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.example.tfvars

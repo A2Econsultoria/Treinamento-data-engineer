@@ -1,0 +1,137 @@
+{
+  "modulo": "20",
+  "nivel": 3,
+  "titulo": "Projeto enterprise",
+  "questoes": [
+    {
+      "id": "20-01",
+      "enunciado": "A solução local passou. O que ainda é necessário para concluir os critérios enterprise externos?",
+      "alternativas": [
+        "Execuções reais autorizadas com identidades, políticas, infraestrutura e evidências.",
+        "Marcar tudo como aprovado automaticamente.",
+        "Somente baixar os templates.",
+        "Remover a rubrica do relatório."
+      ],
+      "correta": 0,
+      "explicacao": "Ensaios locais validam regras de software, não a implementação externa inteira.",
+      "referencia": "aulas/01-enunciado-enterprise.md"
+    },
+    {
+      "id": "20-02",
+      "enunciado": "Qual preparação deve anteceder um game day?",
+      "alternativas": [
+        "Provocar falha em qualquer produção acessível.",
+        "Escopo, população fictícia, participantes, condição de parada e autoridade de retomada.",
+        "Ignorar consumidores e responsáveis.",
+        "Publicar tokens para facilitar acesso."
+      ],
+      "correta": 1,
+      "explicacao": "O ensaio precisa ser controlado e ter limites claros.",
+      "referencia": "aulas/02-game-day-e-aceite.md"
+    },
+    {
+      "id": "20-03",
+      "enunciado": "Um consumidor conseguiu gravar bronze quando deveria apenas ler ouro. Como classificar?",
+      "alternativas": [
+        "Sucesso porque o Job continuou verde.",
+        "Uma melhoria de performance.",
+        "Falha crítica de autorização a investigar e corrigir.",
+        "Um comportamento permitido por todo contrato."
+      ],
+      "correta": 2,
+      "explicacao": "Disponibilidade não compensa acesso indevido; a matriz precisa ser demonstrada.",
+      "referencia": "aulas/01-enunciado-enterprise.md"
+    },
+    {
+      "id": "20-04",
+      "enunciado": "Qual ordem organiza a resposta a um indicador incompleto?",
+      "alternativas": [
+        "Apagar tudo, depois perguntar o escopo.",
+        "Somente renomear a ouro.",
+        "Repetir sem observar a população.",
+        "Detecção, triagem, contenção, recuperação e validação do consumidor."
+      ],
+      "correta": 3,
+      "explicacao": "Uma resposta operacional precisa preservar evidências e tratar o impacto real.",
+      "referencia": "aulas/02-game-day-e-aceite.md"
+    },
+    {
+      "id": "20-05",
+      "enunciado": "Qual evidência comprova a ação de um alerta?",
+      "alternativas": [
+        "Violação controlada detectada e acionamento registrado com responsável/runbook.",
+        "Apenas existir uma caixa de texto de email.",
+        "Um template vazio.",
+        "Um teste que só imprime sucesso."
+      ],
+      "correta": 0,
+      "explicacao": "Configuração e resposta efetiva são evidências distintas.",
+      "referencia": "aulas/01-enunciado-enterprise.md"
+    },
+    {
+      "id": "20-06",
+      "enunciado": "O que deve ser registrado na recuperação?",
+      "alternativas": [
+        "Somente o último emoji do chat.",
+        "Fonte confiável, versão, intervalo, perda/tempo observados e reconciliação.",
+        "Apenas o nome da cloud.",
+        "Nenhuma evidência para reduzir trabalho."
+      ],
+      "correta": 1,
+      "explicacao": "A retomada deve ser reproduzível e comparada aos objetivos acordados.",
+      "referencia": "aulas/02-game-day-e-aceite.md"
+    },
+    {
+      "id": "20-07",
+      "enunciado": "Quando não adotar multi-região pode ser uma decisão válida?",
+      "alternativas": [
+        "Sempre, sem analisar impacto.",
+        "Nunca, todo laboratório precisa de duas regiões.",
+        "Quando requisitos, riscos aceitos e alternativa de disponibilidade a justificam.",
+        "Quando não há dono do produto."
+      ],
+      "correta": 2,
+      "explicacao": "Arquitetura deve responder a requisitos e custos, com riscos explicitamente assumidos.",
+      "referencia": "aulas/01-enunciado-enterprise.md"
+    },
+    {
+      "id": "20-08",
+      "enunciado": "Qual condição impede o aceite mesmo com pontuação alta?",
+      "alternativas": [
+        "Um comentário longo no README.",
+        "Um quiz feito em português.",
+        "Ter um diagrama próprio.",
+        "Exposição de dados, perda silenciosa ou dupla escrita indevida sem controle."
+      ],
+      "correta": 3,
+      "explicacao": "Falhas críticas têm prioridade sobre uma soma de pontos.",
+      "referencia": "aulas/02-game-day-e-aceite.md"
+    },
+    {
+      "id": "20-09",
+      "enunciado": "Qual encerramento de incidente é mais útil?",
+      "alternativas": [
+        "Revisão com causa, controles observados e ações priorizadas com responsáveis.",
+        "Apenas declarar que nunca ocorrerá de novo.",
+        "Apagar os logs sem revisão.",
+        "Remover todos os testes de falha."
+      ],
+      "correta": 0,
+      "explicacao": "Aprendizado operacional precisa produzir ações verificáveis e ownership.",
+      "referencia": "aulas/02-game-day-e-aceite.md"
+    },
+    {
+      "id": "20-10",
+      "enunciado": "Como registrar um requisito que não foi executado por falta de ambiente?",
+      "alternativas": [
+        "Afirmar execução porque o código compilou.",
+        "Marcar pendente, declarar dependências e planejar sua validação.",
+        "Ocultar a ausência da evidência.",
+        "Trocar o requisito por uma promessa vaga."
+      ],
+      "correta": 1,
+      "explicacao": "Transparência de escopo é parte da qualidade técnica da entrega.",
+      "referencia": "aulas/02-game-day-e-aceite.md"
+    }
+  ]
+}

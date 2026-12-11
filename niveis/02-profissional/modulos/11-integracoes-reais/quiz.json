@@ -1,0 +1,137 @@
+{
+  "modulo": "11",
+  "nivel": 2,
+  "titulo": "Integrações e reconciliação",
+  "questoes": [
+    {
+      "id": "11-01",
+      "enunciado": "Qual sequência evita avançar um cursor antes de preservar a página?",
+      "alternativas": [
+        "Persistir a página e depois registrar o próximo cursor.",
+        "Registrar o cursor e descartar o corpo.",
+        "Avançar dez páginas antes de escrever.",
+        "Usar apenas o número de linhas do README."
+      ],
+      "correta": 0,
+      "explicacao": "Uma falha antes da escrita não pode deixar o checkpoint dizendo que a página já foi preservada.",
+      "referencia": "aulas/01-api-e-jdbc.md"
+    },
+    {
+      "id": "11-02",
+      "enunciado": "O mesmo cursor é retornado repetidamente. Como o cliente deve reagir?",
+      "alternativas": [
+        "Repetir sem limite.",
+        "Detectar ausência de progresso e interromper com erro.",
+        "Considerar todas as páginas comonovas.",
+        "Apagar o catálogo."
+      ],
+      "correta": 1,
+      "explicacao": "Detecção de cursor repetido e limite de páginas evitam loops e consumo indevido.",
+      "referencia": "aulas/01-api-e-jdbc.md"
+    },
+    {
+      "id": "11-03",
+      "enunciado": "Uma falha ocorre depois de escrever a página, antes de salvar o cursor. Qual risco existe?",
+      "alternativas": [
+        "Nenhum;HTTP sempre é transacional comDelta.",
+        "O banco automaticamente volta deversão.",
+        "A página pode ser reapresentada;é necessária idempotência no tratamento.",
+        "O token muda o conteúdo já escrito."
+      ],
+      "correta": 2,
+      "explicacao": "A escrita e o checkpoint podem não ser uma transação única. Planeje repetição.",
+      "referencia": "aulas/01-api-e-jdbc.md"
+    },
+    {
+      "id": "11-04",
+      "enunciado": "Ao receber uma URLnext de outro host, o cliente deve encaminhar seuBearer token automaticamente?",
+      "alternativas": [
+        "Sim;qualquer resposta pode escolher o destino.",
+        "Sim;HTTPS dispensa validação dehost.",
+        "Não;tokens só servem em CSV.",
+        "Não;deve validar o destino e preservar a fronteira de autorização."
+      ],
+      "correta": 3,
+      "explicacao": "Paginação não deve permitir envio de credenciais a um host arbitrário.",
+      "referencia": "aulas/01-api-e-jdbc.md"
+    },
+    {
+      "id": "11-05",
+      "enunciado": "O banco roda nolocalhost do laptop. Ocompute Databricks usará esse endereço como o mesmo banco?",
+      "alternativas": [
+        "Não;localhost refere-se ao ambiente em que a conexão é executada.",
+        "Sim;todo computador compartilha localhost.",
+        "Sim;se a senha estiver correta.",
+        "Não;JDBC não aceita rede."
+      ],
+      "correta": 0,
+      "explicacao": "É necessária uma rota/endpoint acessível ao compute com as regras adequadas.",
+      "referencia": "aulas/01-api-e-jdbc.md"
+    },
+    {
+      "id": "11-06",
+      "enunciado": "Num JDBC particionado, lowerBound eupperBound substituem o filtro de negócio?",
+      "alternativas": [
+        "Sim;sempre removem os registros fora da faixa.",
+        "Não;orientam particionamento e o recorte deve ser definido pela consulta.",
+        "Sim;dispensam conferir a origem.",
+        "Não;porque todos os tipos sãoBOOLEAN."
+      ],
+      "correta": 1,
+      "explicacao": "Não confunda limites de distribuição com a seleção lógica da população.",
+      "referencia": "aulas/01-api-e-jdbc.md"
+    },
+    {
+      "id": "11-07",
+      "enunciado": "Um conector gerenciado está configurado e verde. O que ainda precisa ser demonstrado?",
+      "alternativas": [
+        "Somente o nome do Job.",
+        "Nada;configuração prova todos os cenários.",
+        "Conciliação, atraso e comportamento de inclusão/alteração/exclusão.",
+        "Que o quiz tem dez questões."
+      ],
+      "correta": 2,
+      "explicacao": "Provisionamento reduz código, mas não comprova conteúdo correto nem retomada.",
+      "referencia": "aulas/02-conectores-cdc-e-reconciliacao.md"
+    },
+    {
+      "id": "11-08",
+      "enunciado": "Uma extração JDBC agendada lê a tabela completa. Ela é necessariamente CDC?",
+      "alternativas": [
+        "Sim;qualquer agendamento é CDC.",
+        "Sim;desde que a tabela tenha ID.",
+        "Não;porque JDBC não lê tabelas.",
+        "Não;agendamento de batch não produz automaticamente eventos de mudança."
+      ],
+      "correta": 3,
+      "explicacao": "CDC exige um mecanismo que represente mudanças e sua aplicação coerente.",
+      "referencia": "aulas/02-conectores-cdc-e-reconciliacao.md"
+    },
+    {
+      "id": "11-09",
+      "enunciado": "Origem e destino têm a mesma contagem, mas preços foram alterados incorretamente. Qual controle faltou?",
+      "alternativas": [
+        "Comparar valores/chaves e a mesma população/fotografia.",
+        "Apenas repetir COUNT mais vezes.",
+        "Aumentar o número de conexões.",
+        "Trocar o nome do schema."
+      ],
+      "correta": 0,
+      "explicacao": "Contagem não detecta toda alteração. Reconciliação precisa refletir as regras e o instante de observação.",
+      "referencia": "aulas/02-conectores-cdc-e-reconciliacao.md"
+    },
+    {
+      "id": "11-10",
+      "enunciado": "Qual diferença central entre federação e ingestão copiada?",
+      "alternativas": [
+        "Federação sempre faz uma cópia independente completa.",
+        "Federação consulta a origem e mantém dependência operacional dela.",
+        "Ingestão nunca grava dados.",
+        "Ambas dispensam rede e autorização."
+      ],
+      "correta": 1,
+      "explicacao": "A escolha afeta disponibilidade, carga de origem, latência e estratégia de recuperação.",
+      "referencia": "aulas/02-conectores-cdc-e-reconciliacao.md"
+    }
+  ]
+}

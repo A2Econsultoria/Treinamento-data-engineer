@@ -1,0 +1,137 @@
+{
+  "modulo": "16",
+  "nivel": 3,
+  "titulo": "Segurança, identidades e rede",
+  "questoes": [
+    {
+      "id": "16-01",
+      "enunciado": "Qual diferença há entre autenticação e autorização?",
+      "alternativas": [
+        "Uma identifica o ator; a outra determina as ações/recursos permitidos.",
+        "São sinônimos de rede privada.",
+        "Autenticação concede todos os privilégios.",
+        "Autorização substitui TLS."
+      ],
+      "correta": 0,
+      "explicacao": "Uma credencial válida não significa acesso irrestrito aos dados.",
+      "referencia": "aulas/01-identidade-e-segredos.md"
+    },
+    {
+      "id": "16-02",
+      "enunciado": "Qual desenho é apropriado para uma equipe de produção?",
+      "alternativas": [
+        "Todos usam indefinidamente o token pessoal do autor.",
+        "Identidades de deploy e execução com privilégios específicos e verificáveis.",
+        "Run as é sempre ignorado.",
+        "Identidades não humanas dispensam revisão."
+      ],
+      "correta": 1,
+      "explicacao": "Separar responsabilidades reduz dependência de uma conta pessoal e limita o alcance de cada identidade.",
+      "referencia": "aulas/01-identidade-e-segredos.md"
+    },
+    {
+      "id": "16-03",
+      "enunciado": "Qual informação não deve ser publicada na evidência de laboratório?",
+      "alternativas": [
+        "O número de casos de teste.",
+        "A regra de contrato sem dados pessoais.",
+        "O valor de token, senha ou cabeçalho Authorization.",
+        "Um diagrama com nomes fictícios."
+      ],
+      "correta": 2,
+      "explicacao": "Evidências podem demonstrar resultado sem expor credenciais.",
+      "referencia": "aulas/01-identidade-e-segredos.md"
+    },
+    {
+      "id": "16-04",
+      "enunciado": "A redação automática de saída garante que qualquer transformação/envio de um segredo será impedido?",
+      "alternativas": [
+        "Sim; é um limite absoluto contra qualquer uso.",
+        "Sim; inclusive se o código enviar o segredo a outro host.",
+        "Não; porque secrets nunca podem ser usados.",
+        "Não; o código e os destinos também precisam de controles."
+      ],
+      "correta": 3,
+      "explicacao": "Mascaramento de saída não substitui controle do código, privilégios e egress.",
+      "referencia": "aulas/01-identidade-e-segredos.md"
+    },
+    {
+      "id": "16-05",
+      "enunciado": "Após rotacionar a senha de uma origem, o que deve ser testado?",
+      "alternativas": [
+        "Se os consumidores retomam com a nova credencial e a antiga foi revogada.",
+        "Somente se o nome da tabela mudou.",
+        "Nada; toda conexão atualiza a senha automaticamente.",
+        "Apenas o número de branches."
+      ],
+      "correta": 0,
+      "explicacao": "Processos/conexões podem precisar de renovação ou reinício para adotar a credencial nova.",
+      "referencia": "aulas/01-identidade-e-segredos.md"
+    },
+    {
+      "id": "16-06",
+      "enunciado": "Um grupo desconhecido solicita uma ação não prevista. Qual comportamento do modelo didático é adequado?",
+      "alternativas": [
+        "Conceder escrita em bronze.",
+        "Negar por padrão.",
+        "Assumir que é administrador.",
+        "Permitir se a palavra ouro aparecer no nome."
+      ],
+      "correta": 1,
+      "explicacao": "O modelo usa permissões explícitas; ausência de regra não deve se tornar concessão.",
+      "referencia": "aulas/01-identidade-e-segredos.md"
+    },
+    {
+      "id": "16-07",
+      "enunciado": "O navegador acessa uma API. Isso prova que o compute consegue acessá-la?",
+      "alternativas": [
+        "Sim; todo tráfego segue a mesma rede.",
+        "Sim; o browser configura o cluster automaticamente.",
+        "Não; identidade, DNS, rota e controles podem ser diferentes.",
+        "Não; porque API s só aceitam SQL."
+      ],
+      "correta": 2,
+      "explicacao": "Teste o caminho a partir do ambiente que realmente executará a integração.",
+      "referencia": "aulas/02-rede-e-modelo-de-ameacas.md"
+    },
+    {
+      "id": "16-08",
+      "enunciado": "Como distinguir uma falha de rede de uma falta de autorização?",
+      "alternativas": [
+        "Aumentar sempre o timeout até funcionar.",
+        "Desabilitar TLS permanentemente.",
+        "Tornar todas as portas públicas.",
+        "Usar testes separados de DNS/TLS/conectividade e de autenticação/privilégios."
+      ],
+      "correta": 3,
+      "explicacao": "Falhas em camadas diferentes pedem correções diferentes; o diagnóstico deve preservar os controles.",
+      "referencia": "aulas/02-rede-e-modelo-de-ameacas.md"
+    },
+    {
+      "id": "16-09",
+      "enunciado": "Qual campo torna uma ameaça operacionalmente tratável?",
+      "alternativas": [
+        "Controle, teste verificável e responsável.",
+        "Somente uma descrição genérica sem dono.",
+        "A quantidade de cores no desenho.",
+        "Um link sem relação com o recurso."
+      ],
+      "correta": 0,
+      "explicacao": "Um modelo de ameaças útil conecta risco a uma ação verificável e a um owner.",
+      "referencia": "aulas/02-rede-e-modelo-de-ameacas.md"
+    },
+    {
+      "id": "16-10",
+      "enunciado": "Rede privada resolve sozinha todos os riscos de acesso a dados?",
+      "alternativas": [
+        "Sim; qualquer usuário interno deve ver tudo.",
+        "Não; combine identidade, políticas, egress, auditoria e controles de uso.",
+        "Sim; dispensa permissões de tabela.",
+        "Sim; protege qualquer token publicado."
+      ],
+      "correta": 1,
+      "explicacao": "Conectividade é uma camada de proteção, não uma autorização universal.",
+      "referencia": "aulas/02-rede-e-modelo-de-ameacas.md"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "modulo": "14",
+  "nivel": 2,
+  "titulo": "Projeto profissional",
+  "questoes": [
+    {
+      "id": "14-01",
+      "enunciado": "Após aplicar dois updates, um delete e um new sobre 10 clientes, quantos ficam ativos no projeto?",
+      "alternativas": [
+        "10.",
+        "14.",
+        "12.",
+        "8."
+      ],
+      "correta": 0,
+      "explicacao": "Updates mantêm entidades;uma inclusão compensa uma exclusão. Eventos eestado têm contagens diferentes.",
+      "referencia": "aulas/01-enunciado-profissional.md"
+    },
+    {
+      "id": "14-02",
+      "enunciado": "Qual evidência de incremento/repetição é necessária?",
+      "alternativas": [
+        "Somente um Job verde.",
+        "Carga inicial, lote novo ereexecução semnovidade com resultados conciliados.",
+        "Uma lista de ferramentas.",
+        "Umtemplate sem execução."
+      ],
+      "correta": 1,
+      "explicacao": "O comportamento de repetição precisa ser demonstrado comdados e invariantes.",
+      "referencia": "aulas/01-enunciado-profissional.md"
+    },
+    {
+      "id": "14-03",
+      "enunciado": "Uma venda referencia cliente depois excluído. O que fazer no contrato deste projeto?",
+      "alternativas": [
+        "Apagar a venda semregistro.",
+        "Inventar um cliente real.",
+        "Preservar a fato e sinalizar atributos ausentes conforme a regra.",
+        "Duplicar todas as outras vendas."
+      ],
+      "correta": 2,
+      "explicacao": "A exclusão do cadastro não elimina automaticamente o histórico comercial.",
+      "referencia": "aulas/01-enunciado-profissional.md"
+    },
+    {
+      "id": "14-04",
+      "enunciado": "Qual estratégia impede que um evento antigo ressuscite um cliente excluído?",
+      "alternativas": [
+        "Ordenar pelo nome da pessoa.",
+        "Apagar todos os timestamps.",
+        "Apenas verificar extensão do arquivo.",
+        "Conservar/aplicar sequência e informação de exclusão com precedência."
+      ],
+      "correta": 3,
+      "explicacao": "O controle por chave/tempo e exclusão precisa sobreviver ao replay.",
+      "referencia": "aulas/01-enunciado-profissional.md"
+    },
+    {
+      "id": "14-05",
+      "enunciado": "Qual métrica evita avaliar apenas volume bruto quando muitas linhas são rejeitadas?",
+      "alternativas": [
+        "Throughput/custo por registros aceitos, além das métricas deentrada.",
+        "Somente número de arquivos README.",
+        "Tamanho do nome do Job.",
+        "Aquantidade de branches."
+      ],
+      "correta": 0,
+      "explicacao": "A população útil revela desperdício que uma taxa bruta pode esconder.",
+      "referencia": "aulas/02-aceite-e-evidencias.md"
+    },
+    {
+      "id": "14-06",
+      "enunciado": "Uma integração só foi desenhada, não executada. Como pontuá-la na rubrica?",
+      "alternativas": [
+        "Contar todos ospontos automaticamente.",
+        "Marcar ocritério externo como pendente.",
+        "Remover ocritério do relatório semexplicar.",
+        "Afirmar que a CI local avalidou."
+      ],
+      "correta": 1,
+      "explicacao": "Arquitetura eexecução são evidências distintas. Não invente um teste externo.",
+      "referencia": "aulas/02-aceite-e-evidencias.md"
+    },
+    {
+      "id": "14-07",
+      "enunciado": "Qual teste de integração é relevante à ouro?",
+      "alternativas": [
+        "Só parser de notebook.",
+        "Apenas cor dodiagrama.",
+        "Receita equantidade conciliadas com a mesma população prata.",
+        "Apenas presença depasta."
+      ],
+      "correta": 2,
+      "explicacao": "Uma verificação funcional entrecamadas precisa compartilhar escopo, filtro e instante.",
+      "referencia": "aulas/01-enunciado-profissional.md"
+    },
+    {
+      "id": "14-08",
+      "enunciado": "Qual mudança pode multiplicar receita sem falhar tecnicamente?",
+      "alternativas": [
+        "Ordenar o pequeno resultado final.",
+        "Documentar ocontrato.",
+        "ExecutarSHOWGRANTS.",
+        "Join de pedidos comtodos oseventos de status antes de somar."
+      ],
+      "correta": 3,
+      "explicacao": "Um join muitos-para-um/um-para-muitos mal modelado pode manter tipos corretos e alterar indicadores.",
+      "referencia": "aulas/01-enunciado-profissional.md"
+    },
+    {
+      "id": "14-09",
+      "enunciado": "O erro de moeda já chegou àprodução. Orollback de código basta?",
+      "alternativas": [
+        "Não;delimite ereconstrua os dados afetados com validação.",
+        "Sim;o Git desfaz a receita.",
+        "Sim;basta renomear ocampo.",
+        "Não;é preciso apagar toda aempresa."
+      ],
+      "correta": 0,
+      "explicacao": "Correção futura e reparação do passado são trabalhos relacionados, mas distintos.",
+      "referencia": "aulas/02-aceite-e-evidencias.md"
+    },
+    {
+      "id": "14-10",
+      "enunciado": "O que caracteriza aprovação prática deste nível?",
+      "alternativas": [
+        "Apenas acertar o quiz.",
+        "Evidências de contrato, incremento, integração, medidas erelease conforme rubrica.",
+        "Ter todos ostemplates baixados.",
+        "Apenas declarar interesse em Databricks."
+      ],
+      "correta": 1,
+      "explicacao": "Quiz é complementar;execução einterpretação demonstram as propriedades da solução.",
+      "referencia": "aulas/02-aceite-e-evidencias.md"
+    }
+  ]
+}

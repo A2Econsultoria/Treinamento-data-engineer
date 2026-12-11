@@ -1,0 +1,137 @@
+{
+  "modulo": "17",
+  "nivel": 3,
+  "titulo": "Observabilidade, SLO e FinOps",
+  "questoes": [
+    {
+      "id": "17-01",
+      "enunciado": "Um Job terminou com sucesso. Qual conclusão ainda precisa de evidência?",
+      "alternativas": [
+        "Que os dados estão atuais, completos e corretos para o consumidor.",
+        "Que a execução possui algum status.",
+        "Que existe um arquivo no Git.",
+        "Que o Job tem um nome."
+      ],
+      "correta": 0,
+      "explicacao": "Sucesso de execução não substitui SLIs de conteúdo e disponibilidade.",
+      "referencia": "aulas/01-slos-e-incidentes.md"
+    },
+    {
+      "id": "17-02",
+      "enunciado": "Qual relação descreve SLI, SLO e SLA?",
+      "alternativas": [
+        "São três nomes para uma senha.",
+        "Medida, objetivo numa janela e compromisso de serviço acordado.",
+        "São sempre a mesma métrica técnica.",
+        "SLA é apenas qualquer contagem de tabela."
+      ],
+      "correta": 1,
+      "explicacao": "Os termos têm papéis diferentes; um SLO interno não vira automaticamente um compromisso contratual.",
+      "referencia": "aulas/01-slos-e-incidentes.md"
+    },
+    {
+      "id": "17-03",
+      "enunciado": "Com 1000 observações, 980 boas e alvo 99%, qual é a taxa e o burn rate relativo?",
+      "alternativas": [
+        "99% e 0.",
+        "100% e 1.",
+        "98% e 2.",
+        "98 DBUs e 20%."
+      ],
+      "correta": 2,
+      "explicacao": "Há 20 ruins para orçamento de 10; a razão de consumo do orçamento é 2.",
+      "referencia": "aulas/01-slos-e-incidentes.md"
+    },
+    {
+      "id": "17-04",
+      "enunciado": "Uma janela não tem observações. Como tratá-la?",
+      "alternativas": [
+        "Sempre como aprovação total.",
+        "Como prova de falha de todos os clientes.",
+        "Como custo unitário zero garantido.",
+        "Como ausência de evidência, não como 100% de sucesso automaticamente."
+      ],
+      "correta": 3,
+      "explicacao": "O monitor precisa de semântica para ausência de dados e expectativa de chegada.",
+      "referencia": "aulas/01-slos-e-incidentes.md"
+    },
+    {
+      "id": "17-05",
+      "enunciado": "O que torna um alerta acionável?",
+      "alternativas": [
+        "Condição, impacto, responsável, janela e runbook definidos.",
+        "Uma mensagem para cada linha sem priorização.",
+        "Somente um emoji vermelho.",
+        "Um destino que ninguém acompanha."
+      ],
+      "correta": 0,
+      "explicacao": "Um sinal deve levar a uma resposta operacional, com contexto e ownership.",
+      "referencia": "aulas/01-slos-e-incidentes.md"
+    },
+    {
+      "id": "17-06",
+      "enunciado": "Um domingo não teve vendas. max(data_evento) antigo prova pipeline parada?",
+      "alternativas": [
+        "Sim; qualquer ausência é incidente.",
+        "Não; é necessário considerar expectativa de chegada ou heartbeat.",
+        "Sim; desde que o Job esteja verde.",
+        "Não; métricas nunca podem indicar falha."
+      ],
+      "correta": 1,
+      "explicacao": "Freshness sem contexto pode confundir inatividade legítima com falha.",
+      "referencia": "aulas/01-slos-e-incidentes.md"
+    },
+    {
+      "id": "17-07",
+      "enunciado": "Na billing, por que retrações e republicações importam?",
+      "alternativas": [
+        "Porque todas devem ser somadas como valores absolutos positivos.",
+        "Porque apenas originais são sempre a verdade final.",
+        "Porque correções podem alterar o consumo líquido assinado.",
+        "Porque indicam a moeda de todo contrato."
+      ],
+      "correta": 2,
+      "explicacao": "Filtrar ou tratar sinais incorretamente pode distorcer a estimativa de consumo.",
+      "referencia": "aulas/02-finops-e-system-tables.md"
+    },
+    {
+      "id": "17-08",
+      "enunciado": "Por que juntar consumo e preço apenas por SKU pode ser errado?",
+      "alternativas": [
+        "Porque SKU nunca pode ser usado em join.",
+        "Porque os preços são sempre iguais para qualquer tempo.",
+        "Porque consumo não tem unidade.",
+        "Pode associar várias vigências/unidades/clouds e multiplicar registros."
+      ],
+      "correta": 3,
+      "explicacao": "Preço deve corresponder às dimensões e à janela aplicáveis, evitando fan-out.",
+      "referencia": "aulas/02-finops-e-system-tables.md"
+    },
+    {
+      "id": "17-09",
+      "enunciado": "Preço de lista estimado equivale necessariamente à fatura?",
+      "alternativas": [
+        "Não; contrato, descontos, escopo e outros encargos podem diferir.",
+        "Sim; toda estimativa é um valor contratual.",
+        "Sim; DBU é sempre real brasileiro.",
+        "Não; porque custos não podem ser estimados."
+      ],
+      "correta": 0,
+      "explicacao": "Declare unidade, moeda e escopo do cálculo; não prometa um total faturado sem conciliação.",
+      "referencia": "aulas/02-finops-e-system-tables.md"
+    },
+    {
+      "id": "17-10",
+      "enunciado": "Mesmo custo com metade dos registros aceitos produz qual efeito no custo por mil?",
+      "alternativas": [
+        "Cai pela metade.",
+        "O custo unitário dobra.",
+        "Permanece necessariamente igual.",
+        "Vira uma medida de watermark."
+      ],
+      "correta": 1,
+      "explicacao": "O denominador útil mudou. Investigue rejeições, volume e repetição antes de atribuir a causa ao compute.",
+      "referencia": "aulas/02-finops-e-system-tables.md"
+    }
+  ]
+}

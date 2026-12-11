@@ -1,0 +1,137 @@
+{
+  "modulo": "19",
+  "nivel": 3,
+  "titulo": "Arquitetura e infraestrutura como código",
+  "questoes": [
+    {
+      "id": "19-01",
+      "enunciado": "Qual problema surge quando bundle e Terraform administram o mesmo recurso sem ownership definido?",
+      "alternativas": [
+        "Configurações concorrentes podem desfazer mudanças uma da outra.",
+        "Toda leitura será sempre mais barata.",
+        "Os dois formatos viram automaticamente um estado único.",
+        "Nenhuma ferramenta pode mais validar texto."
+      ],
+      "correta": 0,
+      "explicacao": "Defina responsabilidades e um mecanismo de controle por recurso.",
+      "referencia": "aulas/01-arquitetura-e-terraform.md"
+    },
+    {
+      "id": "19-02",
+      "enunciado": "O que o estado Terraform relaciona?",
+      "alternativas": [
+        "Somente perguntas do quiz.",
+        "Objetos declarados e recursos existentes administrados.",
+        "A senha de todos os usuários por definição.",
+        "Todos os dados de negócio como backup completo."
+      ],
+      "correta": 1,
+      "explicacao": "Estado é parte crítica da administração de infraestrutura; precisa de proteção e consistência.",
+      "referencia": "aulas/01-arquitetura-e-terraform.md"
+    },
+    {
+      "id": "19-03",
+      "enunciado": "Um recurso foi alterado manualmente fora do código. Como investigar?",
+      "alternativas": [
+        "Aplicar qualquer mudança sem olhar.",
+        "Ignorar até produção falhar.",
+        "Executar um plan autorizado e reconciliar o drift com decisão registrada.",
+        "Apagar o estado para esconder a divergência."
+      ],
+      "correta": 2,
+      "explicacao": "Uma alteração emergencial deve ser integrada à gestão declarativa para evitar efeitos posteriores inesperados.",
+      "referencia": "aulas/02-estado-drift-e-promocao.md"
+    },
+    {
+      "id": "19-04",
+      "enunciado": "terraform import prova que a configuração e o ownership estão corretos?",
+      "alternativas": [
+        "Sim; toda importação valida o domínio.",
+        "Sim; dispensa conhecer outros estados.",
+        "Não; porque recursos existentes nunca podem ser importados.",
+        "Não; definição e responsabilidade ainda precisam ser revisadas."
+      ],
+      "correta": 3,
+      "explicacao": "Importar associa recurso e estado; não resolve sozinho governança ou exatidão da configuração.",
+      "referencia": "aulas/02-estado-drift-e-promocao.md"
+    },
+    {
+      "id": "19-05",
+      "enunciado": "Um plan de dev comprova o efeito do apply em prod?",
+      "alternativas": [
+        "Não; destinos, recursos, políticas e permissões podem diferir.",
+        "Sim; qualquer ambiente é idêntico.",
+        "Sim; se os arquivos têm o mesmo nome.",
+        "Não; porque produção nunca pode ser planejada."
+      ],
+      "correta": 0,
+      "explicacao": "Faça e revise o plano efetivo do ambiente de destino com uma revisão de código definida.",
+      "referencia": "aulas/02-estado-drift-e-promocao.md"
+    },
+    {
+      "id": "19-06",
+      "enunciado": "Qual artefato exige proteção especial e não deve ser publicado indiscriminadamente?",
+      "alternativas": [
+        "Um README com nomes fictícios.",
+        "Estado/plan e variáveis que possam conter dados sensíveis.",
+        "Um quiz sem credenciais.",
+        "Um diagrama próprio sem dados internos."
+      ],
+      "correta": 1,
+      "explicacao": "Mascaramento na interface não torna todo arquivo de estado ou plano seguro para distribuição.",
+      "referencia": "aulas/01-arquitetura-e-terraform.md"
+    },
+    {
+      "id": "19-07",
+      "enunciado": "prevent_destroy é uma proteção absoluta contra qualquer exclusão?",
+      "alternativas": [
+        "Sim; blo queia todo usuário em qualquer sistema.",
+        "Sim; mantém cópia eterna dos dados.",
+        "Não; é um guardrail do ciclo Terraform e não substitui governança completa.",
+        "Não; porque só funciona em arquivos CSV."
+      ],
+      "correta": 2,
+      "explicacao": "Outras configurações/operações e caminhos administrativos ainda precisam de controle.",
+      "referencia": "aulas/02-estado-drift-e-promocao.md"
+    },
+    {
+      "id": "19-08",
+      "enunciado": "O teste local detecta dois ambientes no mesmo host/catálogo/schema. O que isso sugere?",
+      "alternativas": [
+        "Uma otimização obrigatória.",
+        "Uma evidência de DR regional bem-sucedido.",
+        "Um erro que se resolve apagando os contratos.",
+        "Uma colisão de destino que pode violar o isolamento pretendido."
+      ],
+      "correta": 3,
+      "explicacao": "Os identificadores resolvidos ajudam a detectar ambientes disputando o mesmo recurso.",
+      "referencia": "aulas/01-arquitetura-e-terraform.md"
+    },
+    {
+      "id": "19-09",
+      "enunciado": "O que torna um ADR útil?",
+      "alternativas": [
+        "Contexto, alternativas, decisão, consequências, verificação e condição de revisão.",
+        "Apenas uma sigla sem descrição.",
+        "Um desenho sem responsáveis nem hipótese.",
+        "Uma promessa de que nada mudará."
+      ],
+      "correta": 0,
+      "explicacao": "Decisões precisam ser justificadas e revisáveis diante de mudanças de requisitos ou métricas.",
+      "referencia": "aulas/01-arquitetura-e-terraform.md"
+    },
+    {
+      "id": "19-10",
+      "enunciado": "Um parser local de HCL prova que o provider e o workspace aceitarão a mudança?",
+      "alternativas": [
+        "Sim; sintaxe é equivalente a apply.",
+        "Não; init/validate/plan e execução têm escopos adicionais.",
+        "Sim; rede e identidade são irrelevantes.",
+        "Não; porque Terraform não usa providers."
+      ],
+      "correta": 1,
+      "explicacao": "Declare exatamente qual verificação ocorreu e quais dependências continuam pendentes.",
+      "referencia": "aulas/01-arquitetura-e-terraform.md"
+    }
+  ]
+}

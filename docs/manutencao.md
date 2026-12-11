@@ -13,6 +13,10 @@ O gerador recria os arquivos fictícios de forma determinística. O manifesto gu
 
 O workflow principal executa verificações locais sem credenciais e sem realizar deploy. Os testes e o workflow de exemplo do módulo07 têm seu próprio escopo documentado. Um teste de sintaxe não conhece tipos Spark, permissões ou o engine SQL.
 
+O catálogo `curso.json` agora inclui os três níveis. `quiz.py --nivel 2 --listar` filtra os módulos profissionais. A descoberta de quizzes, a geração de Markdown e o verificador seguem esse catálogo. Testes de regressão preservam os nove caminhos do nível 1.
+
+Os testes avançados executam sete soluções locais sem nuvem e verificam contratos, replay, tombstones, paginação, SLO, custos, autorização e manifesto de backfill. Os demais notebooks, integrações, bundles e Terraform seguem a [matriz de ambientes](ambientes-avancados.md). A execução dessas ferramentas em produção não faz parte da CI deste repositório.
+
 ## Execução no Databricks
 
 Para uma revisão de runtime, use um catálogo de desenvolvimento e um prefixo novo. Registre versão/edição do ambiente e a identidade de execução.

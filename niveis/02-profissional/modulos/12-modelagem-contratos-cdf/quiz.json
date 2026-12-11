@@ -1,0 +1,137 @@
+{
+  "modulo": "12",
+  "nivel": 2,
+  "titulo": "Modelagem, contratos e CDF",
+  "questoes": [
+    {
+      "id": "12-01",
+      "enunciado": "Qual parte do contrato evita somar receita repetida após joins?",
+      "alternativas": [
+        "A definição de granularidade e cardinalidade das chaves.",
+        "Somente a cor do diagrama.",
+        "O número de arquivos SQL.",
+        "A existência de um comentário README."
+      ],
+      "correta": 0,
+      "explicacao": "O significado de uma linha e suas relações orientam agregações corretas.",
+      "referencia": "aulas/01-modelagem-e-contratos.md"
+    },
+    {
+      "id": "12-02",
+      "enunciado": "Para analisar aUF válida no momento de cada pedido, qual abordagem atende melhor?",
+      "alternativas": [
+        "Sempre o cadastro atual sem histórico.",
+        "Dimensão histórica com intervalos válidos e join temporal.",
+        "UmDISTINCT depois dequalquer join.",
+        "O maior nome de cidade."
+      ],
+      "correta": 1,
+      "explicacao": "SCD2 permite relacionar atributos ao instante do fato, com intervalos não sobrepostos.",
+      "referencia": "aulas/01-modelagem-e-contratos.md"
+    },
+    {
+      "id": "12-03",
+      "enunciado": "Duas versões da dimensão atendem ao mesmo instante de umpedido. Qual ação é apropriada?",
+      "alternativas": [
+        "Somar asduas receitas.",
+        "Ocultar a duplicação comLIMIT.",
+        "Investigar sobreposição/desempate e impedir fan-out incorreto.",
+        "Tratar como duas vendas sem contrato."
+      ],
+      "correta": 2,
+      "explicacao": "Uma chave histórica precisa de intervalos e precedência coerentes.",
+      "referencia": "aulas/01-modelagem-e-contratos.md"
+    },
+    {
+      "id": "12-04",
+      "enunciado": "Adicionar uma coluna opcional nunca quebra consumidor?",
+      "alternativas": [
+        "Nunca;adição é sempre transparente.",
+        "Só quebra se oarquivo forXML.",
+        "Sempre apaga todas as tabelas.",
+        "Pode quebrar consumidores dependentes de SELECT* ou posição."
+      ],
+      "correta": 3,
+      "explicacao": "Compatibilidade depende também do modo como os consumidores interpretam o schema.",
+      "referencia": "aulas/01-modelagem-e-contratos.md"
+    },
+    {
+      "id": "12-05",
+      "enunciado": "Um campo total negativo passa no schema DOUBLE. Isso prova conformidade do contrato?",
+      "alternativas": [
+        "Não;tipos e regras de negócio são verificações distintas.",
+        "Sim;todo número é uma venda válida.",
+        "Sim;schema substitui todo domínio.",
+        "Não;porque DOUBLE é texto."
+      ],
+      "correta": 0,
+      "explicacao": "Schema estrutural não valida toda semântica do valor.",
+      "referencia": "aulas/01-modelagem-e-contratos.md"
+    },
+    {
+      "id": "12-06",
+      "enunciado": "Um lote incremental não menciona um cliente. Isso representa DELETE?",
+      "alternativas": [
+        "Sempre.",
+        "Somente se o contrato da origem disser isso;ausência não basta.",
+        "Sempre que houverdez clientes.",
+        "Sim, se a ingestão for idempotente."
+      ],
+      "correta": 1,
+      "explicacao": "Snapshots completos e deltas têm semânticas diferentes de ausência.",
+      "referencia": "aulas/01-modelagem-e-contratos.md"
+    },
+    {
+      "id": "12-07",
+      "enunciado": "CDF na tabelaDelta conecta automaticamente um banco operacional?",
+      "alternativas": [
+        "Sim;descobre o banco pelo nome.",
+        "Sim;dispensa ingestão.",
+        "Não;CDF descreve mudanças da tabela do lakehouse.",
+        "Não;porque CDF só conta arquivos."
+      ],
+      "correta": 2,
+      "explicacao": "CDC de origem e CDF da tabela são etapas diferentes do fluxo.",
+      "referencia": "aulas/02-cdf-e-evolucao.md"
+    },
+    {
+      "id": "12-08",
+      "enunciado": "Uma UPDATE produz preimage epostimage. Para manter estado atual, pode-se contar ambas como inclusões?",
+      "alternativas": [
+        "Sim;ambas são clientes novos.",
+        "Sim;desde que o IDse repita.",
+        "Não;updates nunca têm imagem.",
+        "Não;é necessário interpretar os tipos de mudança e exclusões."
+      ],
+      "correta": 3,
+      "explicacao": "Preimage representa ovalor anterior;aplicação de estado precisa de semântica e sequência.",
+      "referencia": "aulas/02-cdf-e-evolucao.md"
+    },
+    {
+      "id": "12-09",
+      "enunciado": "Oconsumidor fica offline além da retenção disponível de CDF. Qual conclusão é segura?",
+      "alternativas": [
+        "Pode ser necessária reconstrução por snapshot/log durável confiável.",
+        "CDF é necessariamente eterno.",
+        "Basta mudar oLIMIT para recriar dados.",
+        "Toda versão é um backup regional."
+      ],
+      "correta": 0,
+      "explicacao": "Recuperação depende da disponibilidade do histórico e dos arquivos/recurso utilizados.",
+      "referencia": "aulas/02-cdf-e-evolucao.md"
+    },
+    {
+      "id": "12-10",
+      "enunciado": "Apagar o destino e conservar umcheckpoint já avançado é umreset correto?",
+      "alternativas": [
+        "Sim;destino echeckpoint nunca se relacionam.",
+        "Não;o consumidor pode não reprocessar os dados ausentes.",
+        "Sim;se o nome da tabela for igual.",
+        "Não;porque checkpoints são apenas comentários."
+      ],
+      "correta": 1,
+      "explicacao": "Estado deconsumo e dados do destino devem ser recuperados coerentemente.",
+      "referencia": "aulas/02-cdf-e-evolucao.md"
+    }
+  ]
+}

@@ -23,9 +23,14 @@ spark.sql(f"CREATE OR REPLACE FUNCTION {mascara}(v STRING) RETURN '***'")
 spark.sql(f"CREATE OR REPLACE FUNCTION {filtro}(regiao STRING) RETURN is_account_group_member('{grupo}') OR regiao='PE'")
 spark.sql(f'ALTER TABLE {tabela} ALTER COLUMN email SET MASK {mascara}')
 spark.sql(f'ALTER TABLE {tabela} SET ROW FILTER {filtro} ON (uf)')
-display(spark.sql(f"SELECT current_user() AS usuario, is_account_group_member('{grupo}') AS autorizado"))
+identidade = spark.sql(f"SELECT current_user() AS usuario, is_account_group_member('{grupo}') AS autorizado")
+autorizado = identidade.first().autorizado
+display(identidade)
 display(spark.table(tabela))
 assert spark.table(tabela).where("email <> '***' OR email IS NULL").count()==0
-assert spark.table(tabela).count() in (1,3)
+esperado = 3 if autorizado else 1
+assert spark.table(tabela).count() == esperado, 'O filtro deve corresponder à associação efetiva ao grupo.'
+if not autorizado:
+    assert spark.table(tabela).where("uf <> 'PE' OR uf IS NULL").count() == 0
 display(spark.sql(f'SHOW GRANTS ON TABLE {tabela}'))
 print('Teste real com segunda identidade ainda necessário. Grupo inexistente não concede privilégio.')

@@ -13,8 +13,8 @@ import json
 print(json.dumps({"catalogo": my_catalog, "schema_bronze": schema_bronze,
                   "schema_prata": schema_prata, "schema_ouro": schema_ouro,
                   "entrada": volume_path}, ensure_ascii=False, indent=2))
-# Troque por "m04_py_" se executou a variante Python.
-prefixo_tabelas = "m04_"
+dbutils.widgets.dropdown("variante", "sql", ["sql", "python"], "Fontes da pipeline")
+prefixo_tabelas = "m04_py_" if dbutils.widgets.get("variante") == "python" else "m04_"
 assert prefixo_tabelas in {"m04_", "m04_py_"}
 
 

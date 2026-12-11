@@ -26,6 +26,8 @@ Escolha **um** diretório de fontes: [`pipelines/sql`](pipelines/sql) ou [`pipel
 
 Não adicione a pasta inteira do módulo como fonte: ela também contém notebooks de exercício e solução. Cada definição precisa de um único proprietário; duas pipelines não devem tentar gerenciar a mesma tabela.
 
+No notebook de solução, selecione `sql` ou `python` no widget `variante` antes de executar as verificações. Isso consulta os destinos correspondentes sem editar o código.
+
 O laboratório imprime cinco valores: `catalogo`, `schema_bronze`, `schema_prata`, `schema_ouro` e `entrada`. Adicione-os no campo **Configuration / Configuração** da pipeline: os arquivos usam `${chave}` em SQL e `spark.conf.get` em Python. Use Serverless, catálogo padrão igual a `my_catalog`, schema padrão igual a `schema_bronze` e modo **Triggered**. O nome `prata` corresponde à camada *silver* e `ouro` à camada *gold*.
 
 Os dados compartilhados contêm 100 pedidos em `00.json` e 20 em `01.json`. Com apenas o lote inicial, o fluxo de status tem 190 eventos; com os dois lotes, 227. As métricas da interface podem mostrar somente a atualização corrente; as consultas de validação mostram o conteúdo acumulado das tabelas.

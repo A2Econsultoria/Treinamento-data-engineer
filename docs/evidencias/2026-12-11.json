@@ -1,0 +1,560 @@
+{
+  "data": "2026-12-11",
+  "ambiente": {
+    "cloud": "AWS",
+    "catalogo": "workspace",
+    "compute": "Serverless",
+    "namespace_laboratorios": "de_val_20261211_e22",
+    "sem_deploy_em_producao": true
+  },
+  "base_commit": "c7c1bde0ab18b3f532db9866495031f07bdb3aec",
+  "status": "concluida_no_escopo_disponivel",
+  "execucoes": [
+    {
+      "ensaio": "smoke_job",
+      "job_id": 393972045680518,
+      "run_id": 1009619800282423,
+      "resultado": "SUCCESS",
+      "origem": "ONE_TIME",
+      "tarefas": [
+        {
+          "nome": "setup",
+          "run_id": 1096414368391343,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "ensaio": "suite_job",
+      "job_id": 83347116248846,
+      "run_id": 956208378830050,
+      "resultado": "SUCCESS",
+      "origem": "ONE_TIME",
+      "tarefas": [
+        {
+          "nome": "m00",
+          "run_id": 661302435621692,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m01",
+          "run_id": 1018555648570512,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m02",
+          "run_id": 27492334902985,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m03_autoloader",
+          "run_id": 800732116451478,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m03_batch",
+          "run_id": 838155044497854,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m03_csv",
+          "run_id": 210779555695380,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m03_json_xml",
+          "run_id": 974589378341731,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m03_merge",
+          "run_id": 16290543330415,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m07_unitarios",
+          "run_id": 389468194803434,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m08",
+          "run_id": 758101543808693,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m09",
+          "run_id": 372656809556152,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m10",
+          "run_id": 166532393431921,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m12",
+          "run_id": 505237201810085,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m15",
+          "run_id": 107466174593266,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m18",
+          "run_id": 728186201484584,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "ensaio": "bootstrap_job",
+      "job_id": 354717843861119,
+      "run_id": 1085814970673350,
+      "resultado": "SUCCESS",
+      "origem": "ONE_TIME",
+      "tarefas": [
+        {
+          "nome": "fixtures",
+          "run_id": 940008749645800,
+          "tentativa": 2,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "setup04",
+          "run_id": 53115774826020,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "setup05",
+          "run_id": 913504967148860,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "setup07",
+          "run_id": 406426485500950,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "ensaio": "workflow_job",
+      "job_id": 398651743175591,
+      "run_id": 557288834608884,
+      "resultado": "SUCCESS",
+      "origem": "ONE_TIME",
+      "tarefas": [
+        {
+          "nome": "conferir",
+          "run_id": 249956803529863,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "falha_controlada",
+          "run_id": 288112936383915,
+          "tentativa": 2,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "ha_pedidos",
+          "run_id": 283210408979805,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "por_canal",
+          "run_id": 109304720534464,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "preparar",
+          "run_id": 935732716758020,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "validar",
+          "run_id": 243199459672042,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "validar_filho",
+          "run_id": 220420816647172,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "ensaio": "serial_job",
+      "job_id": 802401799292835,
+      "run_id": 1003536184386906,
+      "resultado": "SUCCESS",
+      "origem": "ONE_TIME",
+      "tarefas": [
+        {
+          "nome": "chegada04",
+          "run_id": 517045126575130,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "chegada05",
+          "run_id": 76458806108181,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m09_clustering",
+          "run_id": 600150734654856,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "m15_filtro_estrito",
+          "run_id": 259334284516784,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p04_python_incremento",
+          "run_id": 972851731810323,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p04_python_inicial",
+          "run_id": 948986467948513,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p04_python_repeticao",
+          "run_id": 464264068465295,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p04_sql_incremento",
+          "run_id": 959273226459009,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p04_sql_inicial",
+          "run_id": 907826963361958,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p04_sql_repeticao",
+          "run_id": 1072407923898408,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p05_python_incremento",
+          "run_id": 195662074227387,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p05_python_inicial",
+          "run_id": 817175707130667,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p05_python_repeticao",
+          "run_id": 682033843643241,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p05_sql_incremento",
+          "run_id": 829201796216563,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p05_sql_inicial",
+          "run_id": 636274597881562,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "p05_sql_repeticao",
+          "run_id": 218654430609739,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp04_python_incremento",
+          "run_id": 417028146840179,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp04_python_inicial",
+          "run_id": 361083446213199,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp04_python_repeticao",
+          "run_id": 909457814433792,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp04_sql_incremento",
+          "run_id": 417057764237335,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp04_sql_inicial",
+          "run_id": 241580838206656,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp04_sql_repeticao",
+          "run_id": 800774584979513,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp05_python_incremento",
+          "run_id": 125388210206945,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp05_python_inicial",
+          "run_id": 960351620238902,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp05_python_repeticao",
+          "run_id": 985591918526186,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp05_sql_incremento",
+          "run_id": 684606231721709,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp05_sql_inicial",
+          "run_id": 838501116474539,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "vp05_sql_repeticao",
+          "run_id": 1121952106760094,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "ensaio": "arrival_job",
+      "job_id": 398651743175591,
+      "run_id": 608058705640949,
+      "resultado": "SUCCESS",
+      "origem": "FILE_ARRIVAL",
+      "tarefas": [
+        {
+          "nome": "conferir",
+          "run_id": 354391540855273,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "falha_controlada",
+          "run_id": 432384329333401,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "ha_pedidos",
+          "run_id": 559721599497541,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "por_canal",
+          "run_id": 777960200034726,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "preparar",
+          "run_id": 90682508833245,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "validar",
+          "run_id": 250569601353500,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "validar_filho",
+          "run_id": 1057308945528283,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "ensaio": "contrato13_positivo",
+      "job_id": 1097148345615304,
+      "run_id": 47337276759885,
+      "resultado": "SUCCESS",
+      "origem": "ONE_TIME",
+      "tarefas": [
+        {
+          "nome": "contrato",
+          "run_id": 282473332965041,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "ensaio": "contrato13_corrigido",
+      "job_id": 1097148345615304,
+      "run_id": 483104907439763,
+      "resultado": "SUCCESS",
+      "origem": "ONE_TIME",
+      "tarefas": [
+        {
+          "nome": "contrato",
+          "run_id": 10434217580268,
+          "tentativa": 0,
+          "resultado": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "ensaio": "bundle07_validado",
+      "job_id": 770894836121203,
+      "run_id": 143439166089350,
+      "resultado": "SUCCESS",
+      "origem": "ONE_TIME",
+      "tarefas": [
+        {
+          "nome": "atualizar_pipeline",
+          "run_id": 1050072498841173,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        },
+        {
+          "nome": "verificar_resultado",
+          "run_id": 204122529309103,
+          "tentativa": 1,
+          "resultado": "SUCCESS"
+        }
+      ]
+    }
+  ],
+  "falhas_esperadas": {
+    "contrato13": {
+      "run_id": 925700754031597,
+      "resultado": "FAILED",
+      "motivo": "Violação de contrato: promoção deve ser interrompida."
+    },
+    "pipeline05": {
+      "pipeline_id": "6e9b27c3-e6df-4dbb-99fe-b993b3746453",
+      "update_id": "bf5f4693-52d4-4b5c-9a60-d2403481c370",
+      "estado": "FAILED",
+      "constraint": "id_critico",
+      "evento_id": "1717ece0-f5ac-11f1-8ea7-02fff0b076e7"
+    },
+    "workflow06": {
+      "motivo": "Falha didática com falhar=true",
+      "repair_id": 820035773200788,
+      "tarefas_anteriores_preservadas": true
+    }
+  },
+  "testes": {
+    "locais": 27,
+    "spark_no_workspace": 4,
+    "notebooks_bateria_inicial": 15,
+    "fixtures_python_executadas_no_workspace": [
+      11,
+      13,
+      14,
+      16,
+      17,
+      19,
+      20
+    ]
+  },
+  "finops": {
+    "statement_id": "01f1f5a6-1dd4-13bc-8d2e-b510f1978c4a",
+    "resultado": "SUCCEEDED",
+    "linhas_de_resultado": 2
+  },
+  "terraform": {
+    "cli": "1.14.9",
+    "provider_databricks": "1.147.1",
+    "schema": "workspace.de_iac_val_20261211_e22",
+    "fmt_init_validate_plan_apply": "aprovados",
+    "drift": "1 comentario alterado e reconciliado",
+    "plano_final": "sem mudancas",
+    "destruicoes": 0,
+    "backend_compartilhado_testado": false
+  },
+  "gatilho": {
+    "tipo": "FILE_ARRIVAL",
+    "estado_final": "PAUSED",
+    "pedidos_reconciliados": 120,
+    "observacao": "Lote 01 e arquivo JSON vazio adicional entregues sem modificar os arquivos anteriores."
+  },
+  "fontes_corrigidas_sha256": {
+    "modulos/04-pipelines-declarativos/solucoes/01-construir-pipeline.py": "eadb249a6d364a90d0e14699a6cd0c0f15e064e69b51cfda3370c1e64f99fc82",
+    "modulos/05-qualidade-cdc/pipelines/sql/02-clientes-cdc.sql": "fa5ee7d986bcf4ef5bbda5c48dd948714d2879b33528429536832291a519cedb",
+    "modulos/05-qualidade-cdc/solucoes/01-qualidade-cdc.py": "add2e6733de8482878cf1e3ce184befb1955ab344fc8306331a049de0ce113f0",
+    "modulos/07-git-testes-devops/solucoes/01_modularizar_e_testar.py": "d2dfc8b1a7f2726f5ed31a85732ba24b7c6162f102a229f9c795e02843d12bfc",
+    "niveis/02-profissional/modulos/09-performance-custos/solucoes/01-laboratorio.py": "50ecf499c9c95a475780756e6af7d4e9443b23dfe8ceec5a05baff85eb043700",
+    "niveis/03-enterprise/modulos/15-governanca/solucoes/01-laboratorio.py": "41503a02ba867df27c0312a918ecafba3985a2fee84e2260616ebc778eeca2fc"
+  },
+  "pendencias": [
+    "JDBC e Kafka sem endpoints/segredos",
+    "segunda identidade UC, OAuth/rede",
+    "failover/failback e RPO/RTO entre regioes",
+    "alerta operacional e backend Terraform compartilhado",
+    "promocao para stage/prod e capstones completos com integracoes"
+  ]
+}

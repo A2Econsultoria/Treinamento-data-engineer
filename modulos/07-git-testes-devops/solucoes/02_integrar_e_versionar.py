@@ -19,7 +19,7 @@
 # MAGIC Task pipeline: depende de unitarios, atualiza o pipeline configurado.
 # MAGIC Task verificar: src/verificar_resultado.py; depende de pipeline.
 # MAGIC Parâmetros de verificar: catalogo, schema_prata e schema_ouro iguais aos usados no pipeline.
-# MAGIC Para a execução Spark completa, habilite também a célula pytest na task de unitários.
+# MAGIC Para a execução Spark completa, passe `testar_spark=true` na task de unitários.
 # MAGIC
 # MAGIC ## Git e CI
 # MAGIC O PR contém alteração original, testes e comportamento nos limites. O revisor compara os dois helpers.

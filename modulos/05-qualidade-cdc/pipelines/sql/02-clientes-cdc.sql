@@ -45,7 +45,9 @@ APPLY AS DELETE WHEN operacao = 'DELETE'
 SEQUENCE BY sequencia
 COLUMNS * EXCEPT (operacao, sequencia)
 STORED AS SCD TYPE 2
-TRACK HISTORY ON (nome, email, cidade, uf);
+-- O contrato de saída contém apenas a chave e nome/email/cidade/uf.
+-- Esta forma evita diferenças de parser na lista explícita de atributos.
+TRACK HISTORY ON * EXCEPT (cliente_id);
 
 -- Leitura batch em MV: a origem SCD1 pode sofrer update/delete.
 CREATE OR REFRESH MATERIALIZED VIEW `${catalogo}`.`${schema_ouro}`.m05_clientes_por_uf

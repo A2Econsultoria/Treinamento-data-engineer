@@ -9,8 +9,8 @@
 # MAGIC %run ../../../notebooks/00_configurar
 
 # COMMAND ----------
-# Use "m05_py_" se executou a variante Python.
-prefixo_tabelas = "m05_"
+dbutils.widgets.dropdown("variante", "sql", ["sql", "python"], "Fontes da pipeline")
+prefixo_tabelas = "m05_py_" if dbutils.widgets.get("variante") == "python" else "m05_"
 assert prefixo_tabelas in {"m05_", "m05_py_"}
 
 

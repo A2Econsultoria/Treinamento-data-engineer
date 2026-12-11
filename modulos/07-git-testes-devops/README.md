@@ -31,13 +31,15 @@ python3 ferramentas/validar_bundle_local.py
 
 Os comandos de instalação são instruções ao aluno; não foram executados na preparação do curso. Não há dependência de Spark nos testes unitários Python. Os testes Spark validam valores, tipos e bordas; eles não foram considerados executados quando as dependências não estão disponíveis.
 
+No Databricks, use a [solução de testes](solucoes/01_modularizar_e_testar.py) com `testar_spark=true` e pytest nas dependências do ambiente. Ela desativa a escrita de bytecode antes de chamar `pytest.main` e passa `-p no:cacheprovider`. Desativar somente o cache do pytest não impede a criação de `__pycache__`, incompatível com Workspace Files. Um retorno diferente de zero faz o notebook falhar. Veja também o [exemplo oficial de execução de testes](https://docs.databricks.com/aws/en/dev-tools/ci-cd/azure-devops), que desativa a escrita de bytecode no runner.
+
 ## Bundle e CI
 
 databricks.yml e resources/varejo.yml formam um exemplo com targets dev, stage e prod. O catálogo usa placeholder SEU_CATALOGO e a entrada aponta para o volume sintético do setup. Configure catálogo, entrada, identidade e permissões antes de validar com a CLI em um workspace. Os targets usam schemas devops distintos por ambiente.
 
 O workflow em exemplos-ci/validacao-local.yml é um exemplo inativo nesta pasta. Para adotá-lo, copie-o para .github/workflows/ na raiz do repositório e confira os caminhos. Ele executa testes e validação estrutural local; não usa secrets, não autentica no Databricks e não faz deploy.
 
-A verificação local do YAML não substitui databricks bundle validate nem uma execução do pipeline. Não houve deploy, execução Databricks ou publicação no GitHub durante a elaboração.
+A verificação local do YAML não substitui databricks bundle validate nem uma execução do pipeline. O [relatório de runtime](../../docs/validacao-databricks-2026-12-11.md) registra o deploy e a integração de desenvolvimento executados nesta revisão; a CI local continua sem deploy.
 
 Fontes técnicas: [testes PySpark](https://spark.apache.org/docs/latest/api/python/getting_started/testing_pyspark.html), [recursos de bundles](https://docs.databricks.com/aws/en/dev-tools/bundles/resources), [modos de implantação](https://docs.databricks.com/aws/en/dev-tools/bundles/deployment-modes). Consulta em 03/12/2026.
 

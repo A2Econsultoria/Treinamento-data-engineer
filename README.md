@@ -14,6 +14,8 @@ Você começa com SQL/Python e avança até projetos profissionais e enterprise,
 
 São **21 módulos, 60 aulas e 222 questões comentadas**. Leia a [cobertura dos três níveis](docs/cobertura-tres-niveis.md) e a [matriz de ambientes e evidências](docs/ambientes-avancados.md). A conclusão prática depende das execuções requeridas no workspace/infraestrutura; a CI local não as substitui.
 
+Consulte a [validação no Databricks de 11/12/2026](docs/validacao-databricks-2026-12-11.md), com correções, resultados por módulo e os cenários que ainda dependem de ambiente externo.
+
 ## Comece por aqui
 
 1. Leia [como estudar](docs/guia-de-estudo.md) e [prepare o ambiente](docs/preparacao.md).

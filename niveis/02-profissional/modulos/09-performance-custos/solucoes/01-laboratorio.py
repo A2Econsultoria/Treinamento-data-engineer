@@ -51,5 +51,11 @@ if dbutils.widgets.get('testar_clustering') == 'true':
     spark.sql(f'OPTIMIZE {destino}')
     display(spark.sql(f'DESCRIBE DETAIL {destino}'))
     # Compare o mesmo filtro nas duas tabelas; esta base pequena pode não demonstrar ganho.
+    # IDs terminados em 9 existem no lado minoritário da distribuição sintética.
+    resultados = []
     for tabela in [base, destino]:
-        display(spark.sql(f'SELECT count(*) AS n, sum(total) AS receita FROM {tabela} WHERE cliente_id=987'))
+        consulta_filtro = spark.sql(f'SELECT count(*) AS n, sum(total) AS receita FROM {tabela} WHERE cliente_id=989')
+        resultados.append(tuple(consulta_filtro.first()))
+        display(consulta_filtro)
+    assert resultados[0][0] > 0, 'O filtro deve selecionar dados da fixture.'
+    assert resultados[0] == resultados[1], 'O clustering mudou o resultado do filtro.'

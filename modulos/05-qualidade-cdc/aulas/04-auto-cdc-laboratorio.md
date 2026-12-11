@@ -20,7 +20,7 @@ STORED AS SCD TYPE 1;
 
 Leia em ordem: **onde** aplicar, **de onde** vêm eventos, **qual chave** identifica o cliente, **qual expressão** indica exclusão, **qual sequência** ordena mudanças e **quais atributos** armazenar. O fluxo não depende de os arquivos serem descobertos em ordem de nome.
 
-Para Type 2, criamos outro destino e outro fluxo, com `STORED AS SCD TYPE 2`. A fonte define `TRACK HISTORY ON (nome, email, cidade, uf)`, deixando explícitos os atributos que geram versões. Metadados de ingestão não devem gerar novas versões apenas porque um processamento ocorreu novamente.
+Para Type 2, criamos outro destino e outro fluxo, com `STORED AS SCD TYPE 2`. A fonte SQL usa `TRACK HISTORY ON * EXCEPT (cliente_id)`: no contrato de saída desta aula, os outros atributos são `nome`, `email`, `cidade` e `uf`. Essa forma também evita diferenças de parser da lista explícita entre ambientes. A versão Python lista esses quatro atributos em `track_history_column_list`. Se adicionar colunas à saída, revise a política de histórico; metadados de ingestão não devem gerar novas versões apenas porque um processamento ocorreu novamente.
 
 ## A forma Python
 

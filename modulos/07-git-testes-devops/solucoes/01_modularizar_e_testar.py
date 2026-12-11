@@ -17,9 +17,15 @@ resultado = unittest.TextTestRunner(verbosity=2).run(suite)
 assert resultado.wasSuccessful(), "Testes unitários falharam."
 # COMMAND ----------
 # MAGIC %md
-# MAGIC Para pytest, adicione-o às dependências do seu ambiente. Na célula abaixo, descomente a execução.
+# MAGIC Para pytest, adicione-o às dependências do seu ambiente e selecione `true` no widget `testar_spark`.
 # MAGIC tests/spark requer PySpark e sessão compatível; testes locais não comprovam integração com Unity Catalog.
+# MAGIC Workspace Files não suporta criar `__pycache__`: desativamos bytecode e o cache do pytest antes da descoberta.
 # COMMAND ----------
-# import pytest
-# codigo = pytest.main(["-q", str(modulo / "tests/spark"), "-p", "no:cacheprovider"])
-# assert codigo == 0, f"pytest retornou {codigo}"
+dbutils.widgets.dropdown("testar_spark", "false", ["false", "true"], "Executar testes Spark")
+if dbutils.widgets.get("testar_spark") == "true":
+    sys.dont_write_bytecode = True
+    import pytest
+    codigo = pytest.main(["-q", str(modulo / "tests/spark"), "-p", "no:cacheprovider"])
+    assert codigo == 0, f"pytest retornou {codigo}; consulte a saída dos testes."
+else:
+    print("Testes Spark não executados. Selecione testar_spark=true para incluí-los.")

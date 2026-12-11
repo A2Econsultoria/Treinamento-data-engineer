@@ -21,6 +21,8 @@ Os testes avançados executam sete soluções locais sem nuvem e verificam contr
 
 Para uma revisão de runtime, use um catálogo de desenvolvimento e um prefixo novo. Registre versão/edição do ambiente e a identidade de execução.
 
+Confira também as cotas do workspace. Uma requisição de atualização aceita pela API ainda pode falhar por limite de pipelines ativas. Execute e aguarde uma pipeline por vez quando houver essa restrição; uma falha de cota não comprova o comportamento de uma expectation. Prepare as fixtures antes de iniciar os Jobs de contrato.
+
 1. Execute o setup com apenas lote00 e confira os quatro schemas e o volume.
 2. Faça as soluções00–03, observando as origens isoladas e os incrementos documentados.
 3. Crie a variante SQL de04 e, em seguida, a variante Python, sem gravar nos mesmos destinos simultaneamente. Confira100→120 pedidos e190→227 eventos.
@@ -30,7 +32,11 @@ Para uma revisão de runtime, use um catálogo de desenvolvimento e um prefixo n
 7. Execute o projeto08, reconciliando contagens, receita e reexecução. Confira os efeitos de fontes já entregues.
 8. Pare os gatilhos e remova recursos do laboratório.
 
+Nos níveis 2 e 3, siga a [matriz de ambientes](ambientes-avancados.md). Registre separadamente as execuções Spark/SQL, os ensaios com fixtures e as integrações externas. A aprovação do backfill não comprova recuperação regional, e um teste com a identidade atual não substitui o teste com uma segunda identidade.
+
 Use os resultados efetivos para atualizar as instruções. Não marque um recurso como testado apenas porque seu YAML foi parseado ou seu Python passou em AST.
+
+O [relatório de 11/12/2026](validacao-databricks-2026-12-11.md) registra a execução dos três níveis no ambiente disponível, as correções e os critérios externos pendentes.
 
 ## Publicação no GitHub
 

@@ -28,6 +28,8 @@ Escolha somente [`pipelines/sql/**`](pipelines/sql) ou somente [`pipelines/pytho
 
 Use Serverless com os recursos necessários habilitados. AUTO CDC requer uma configuração de pipeline compatível; em compute clássico, confira as edições Pro/Advanced e as permissões do workspace. A configuração avançada pode publicar o event log como `<catalogo>.<schema_bronze>.m05_eventos`.
 
+No notebook de solução, escolha `sql` ou `python` no widget `variante` para verificar os destinos da pipeline executada. Termine cada atualização antes de consultar suas saídas. Se o workspace limitar pipelines simultâneas, execute as variantes em sequência.
+
 ## O que precisa funcionar
 
 - Diferenciar aviso, descarte e falha sem supor que um descarte preserva o registro por conta própria.
